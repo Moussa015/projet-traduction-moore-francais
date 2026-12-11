@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport — traduction mooré ↔ français</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  body { margin: 0; color: #1c2430; font-family: "Segoe UI", Calibri, sans-serif; font-size: 11pt; line-height: 1.38; }
+  h1 { font-size: 15.5pt; margin: 0 0 2px; color: #14315c; }
+  h2 { font-size: 11.5pt; margin: 8px 0 3px; color: #14315c; border-bottom: 1px solid #d5deea; }
+  p { margin: 0 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 3px 0 5px; font-size: 9.3pt; }
+  th { background: #14315c; color: white; text-align: left; padding: 2px 4px; }
+  td { padding: 2px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  .ex { font-size: 9pt; background: #f6f8fb; padding: 3px 6px; margin: 2px 0 4px; }
+  .meta { color: #526072; font-size: 9pt; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Rapport final</h1>
+<p class="meta">Traduction mooré ↔ français. Scores calculés par sacreBLEU 2.6.0 sur les sorties des scripts, après le choix du modèle. Machine : Intel i7-1065G7, 24 Go, sans GPU.</p>
+
+<h2>1. Résultats</h2>
+<p>Le système retenu est NLLB-200-distilled-600M en zéro-shot, quantifié en int8 (CTranslate2 4.9.2), faisceau 1, longueur max 96. Le faisceau a été choisi sur 20 phrases du dev : le faisceau 4 gagne 1,3 chrF++ (21,14 contre 19,82) et coûte 3,2 fois plus de temps. Le test n’a pas servi à ce choix. Le second système est un Transformer de 866&nbsp;304 paramètres entraîné de zéro sur les 2&nbsp;471 paires restantes après retrait des fuites. La copie de la source est le plancher.</p>
+<table>
+  <tr><th>Système</th><th>Sens</th><th>Jeu</th><th class="num">BLEU</th><th class="num">chrF</th><th class="num">chrF++</th></tr>
+  <tr><td>Copie de la source</td><td>fr → mos</td><td>MAFAND test</td><td class="num">1,65</td><td class="num">15,35</td><td class="num">13,17</td></tr>
+  <tr><td>Copie de la source</td><td>mos → fr</td><td>MAFAND test</td><td class="num">1,65</td><td class="num">12,16</td><td class="num">10,63</td></tr>
+  <tr><td>Transformer de zéro</td><td>fr → mos</td><td>MAFAND test</td><td class="num">0,01</td><td class="num">5,78</td><td class="num">5,12</td></tr>
+  <tr><td>Transformer de zéro</td><td>mos → fr</td><td>MAFAND test</td><td class="num">0,01</td><td class="num">6,44</td><td class="num">5,55</td></tr>
+  <tr><td>Même modèle, train non filtré</td><td>fr → mos</td><td>MAFAND test</td><td class="num">0,04</td><td class="num">5,49</td><td class="num">5,02</td></tr>
+  <tr><td>NLLB-600M int8</td><td>fr → mos</td><td>MAFAND test</td><td class="num">2,37</td><td class="num">22,86</td><td class="num">21,05</td></tr>
+  <tr><td>NLLB-600M int8</td><td>mos → fr</td><td>MAFAND test</td><td class="num">4,67</td><td class="num">23,88</td><td class="num">21,96</td></tr>
+  <tr><td>NLLB-600M int8</td><td>fr → mos</td><td>FLORES devtest</td><td class="num">2,46</td><td class="num">21,11</td><td class="num">19,59</td></tr>
+  <tr><td>NLLB-600M int8</td><td>mos → fr</td><td>FLORES devtest</td><td class="num">7,20</td><td class="num">28,14</td><td class="num">26,00</td></tr>
+</table>
+<p class="meta">fr → mos, test MAFAND, NLLB : BLEU = 2,37 avec les précisions 21,4 / 4,1 / 1,0 / 0,4, BP = 1,000, ratio de longueurs 1,340 (46&nbsp;590 mots produits, 34&nbsp;773 dans la référence). chrF2 = 22,86 ; chrF2++ = 21,05. mos → fr : précisions 29,1 / 6,8 / 2,8 / 1,3, BP = 0,907, ratio 0,911.</p>
+<p>Adelani et al. (2022, tableaux 3 et 4) obtiennent 1,0 BLEU et 16,7 chrF en français → mooré, et 2,8 BLEU et 17,7 chrF dans l’autre sens, avec M2M-100 affiné — un modèle qui ne contenait pas le mooré. Nos chiffres sont plus hauts. La comparaison reste indicative : leur version de sacreBLEU n’est pas la 2.6.0, et leur train comptait 2&nbsp;287 phrases, le nôtre 2&nbsp;493. L’écart de BLEU (2,37 contre 1,0 ; 4,67 contre 2,8) est assez grand pour dire que le zéro-shot d’un modèle qui connaît déjà <span class="meta">mos_Latn</span> dépasse l’affinage d’un modèle qui ne le connaît pas. C’est le résultat utile du projet.</p>
+<p>Le chrF est le chiffre à retenir. En français → mooré, le BLEU s’effondre dès les groupes de deux mots (4,1 puis 1,0 puis 0,4) : le modèle trouve des mots, pas des suites. Il est aussi trop long (ratio 1,34). En mooré → français, la pénalité de brièveté (0,907) retire une partie du score : les phrases françaises sont un peu courtes.</p>
+<p>FLORES devtest, jamais vu à l’entraînement, ne s’écroule pas. Le chrF français → mooré passe de 22,86 à 21,11. Le mooré → français monte à 7,20 BLEU, avec un ratio de longueurs de 1,00 : une partie du gain vient de phrases qui ont la bonne longueur, et le français de FLORES est lui-même traduit de l’anglais, registre où NLLB est plus à l’aise. Le modèle n’est donc pas limité au lexique de la presse burkinabè, mais les erreurs ci-dessous montrent qu’il rate les institutions locales.</p>
+
+<h2>2. Le modèle parti de zéro</h2>
+<p>Sur le dev, le chrF++ du petit modèle plafonne à 5,8 à l’époque 5, puis redescend. L’arrêt anticipé coupe à l’époque 10. Sur le test, presque toutes les sorties français → mooré sont la même suite : « A Ba sẽn na n na n na… ». BLEU 0,01, chrF 5,78, en dessous de la copie (15,35). Dans l’autre sens, le modèle répète « des des des » : BLEU 0,01, chrF 6,44, encore sous la copie (12,16). Avec 2&nbsp;471 phrases, un réseau de cette taille ne traduit pas. C’est la mesure de ce que le sujet annonçait.</p>
+<p id="ablation">L’ablation rejoue le français → mooré avec la même graine et le même vocabulaire, sur les 2&nbsp;493 paires d’origine, fuites comprises. Test : BLEU 0,04 et chrF 5,49, contre 0,01 et 5,78 après filtre. L’écart est plus petit que le bruit d’un modèle qui répète un mot. Retirer les 22 lignes ne fait pas monter le score. Le filtre reste justifié parce que ces lignes sont la source du test, pas parce qu’il améliore le BLEU.</p>
+
+<h2>3. Trente erreurs</h2>
+<p>Trente sorties de NLLB, tirées parmi les chrF les plus bas, les chiffres manquants et un tirage aléatoire. Une seule catégorie principale par phrase. Le détail est dans <span class="meta">evaluation/candidats_30.tsv</span>.</p>
+<table>
+  <tr><th>Catégorie</th><th class="num">Nombre</th><th>Ce qu’on voit</th></tr>
+  <tr><td>Nombre ou date</td><td class="num">6</td><td>2019 devient « des milliers d’années », le 16 juin devient « 16&nbsp;000 ans ».</td></tr>
+  <tr><td>Hallucination</td><td class="num">6</td><td>Bible, santé, ou un biais absent de la source.</td></tr>
+  <tr><td>Faux sens</td><td class="num">5</td><td>La phrase française est correcte et dit autre chose.</td></tr>
+  <tr><td>Boucle de décodage</td><td class="num">4</td><td>Le même mot (« mi », « tõog », « bat ») se répète jusqu’à la limite.</td></tr>
+  <tr><td>Omission</td><td class="num">4</td><td>Le cadre reste, le détail (liste, délai, rituel) disparaît.</td></tr>
+  <tr><td>Nom propre ou lieu</td><td class="num">3</td><td>Alexandrie, la Chine à la place des États-Unis, Sinergi.</td></tr>
+  <tr><td>Source ou référence cassée</td><td class="num">2</td><td>La ligne du corpus est « » ou un mot isolé. Le modèle n’est pas en cause.</td></tr>
+</table>
+<p class="meta">Comptes sur les 1&nbsp;574 phrases, pas seulement sur les 30 : en français → mooré, 548 sorties font plus de 1,5 fois la référence, 163 perdent un nombre écrit en chiffres, 23 recopient beaucoup de mots français, aucune n’est vide. En mooré → français, 160 nombres manquent, 94 sorties sont trop courtes, une est vide. Le contrôle des chiffres compte les chiffres, pas les nombres écrits en toutes lettres : il surestime donc un peu les oublis.</p>
+<div class="ex"><strong>Boucle.</strong> « Bonjour ! » → « A mi mi mi mi… » (référence : « Ne yibeoogo. »). Le décodage glouton part en boucle sur les phrases courtes et sur certaines phrases longues (« tol n tol », « bat bat bat » pour un score de 2-1).</div>
+<div class="ex"><strong>Hallucination.</strong> « En 2019, il a mis au point le Plan OBAR […] lutter contre le terrorisme » → « Il y a 2&nbsp;000 ans, il a lancé un programme appelé OBAR. Il a créé des guerres… ». Les 132 morts de Solhan deviennent « la révolte de Satan » et « 12 disciples ».</div>
+<div class="ex"><strong>Biais.</strong> Un projet d’implication des femmes dans les communes devient : « Il faut que les femmes soient soumises à leurs maris. » Rien dans la source ne dit cela.</div>
+<div class="ex"><strong>Ce qui marche.</strong> « Des projections devraient avoir lieu au ciné Nerwaya du 4 au 8 juin 2021 » est rendu « La sortie devait avoir lieu à Cine Nerwaya du 4 au 8 juin 2021. » Dates, lieu, sens. Sens 5, fluidité 5.</div>
+<div class="ex"><strong>Faux sens fluide.</strong> Référence : « L’hôtellerie et la restauration subissent une rude épreuve. » Sortie : « Les gens qui mangent et boivent dans la maison pleurent aussi. » Le français est correct. Le sens ne l’est pas. C’est le cas dangereux : rien n’alerte le lecteur.</div>
+<div class="ex"><strong>Institution locale.</strong> Référence : une carrière achevée à l’UEMOA. Sortie : « J’ai reçu le don de juger les affaires de la loi de Moïse. » Le modèle ramène la phrase vers un texte religieux, qui est fréquent dans ses données d’origine.</div>
+<div class="ex"><strong>Lieu.</strong> Référence : l’ambassadeur des États-Unis, Andrew Young, guéri du covid, répond à Lefaso.net. Sortie : le correspondant de l’État de Chine, Andrew Young, guéri d’une maladie de la gorge. Le nom propre résiste, le pays et la maladie non.</div>
+
+<h2>4. Relecture de 20 phrases</h2>
+<p>Vingt phrases mooré → français, tirage fixe (graine 11) parmi les phrases de longueur moyenne. Le lecteur est francophone et ne parle pas le mooré. Le sens est noté de 1 à 5 en comparant la sortie à la référence française. La fluidité est notée sur le français seul. Ce n’est pas la note d’un locuteur natif : le sujet la demandait, elle n’a pas été inventée. Moyennes : <strong>sens 1,9 / 5, fluidité 3,4 / 5</strong>. Le français tient plus souvent que le sens. C’est pour cela qu’un chrF de 24 ne veut pas dire une traduction utilisable.</p>
+<table>
+  <tr><th>n</th><th class="num">Sens</th><th class="num">Fluidité</th><th>Écart principal</th></tr>
+  <tr><td>1</td><td class="num">1</td><td class="num">4</td><td>Hôtellerie devenue des gens qui pleurent.</td></tr>
+  <tr><td>2</td><td class="num">2</td><td class="num">3</td><td>« Charmant » devient « saint ».</td></tr>
+  <tr><td>3</td><td class="num">3</td><td class="num">3</td><td>Forces spéciales reconnues, nom déformé.</td></tr>
+  <tr><td>4</td><td class="num">1</td><td class="num">3</td><td>Projet pour les femmes devenu une soumission.</td></tr>
+  <tr><td>5</td><td class="num">4</td><td class="num">4</td><td>Trois ministères justes, justice dite « loi ».</td></tr>
+  <tr><td>6</td><td class="num">1</td><td class="num">3</td><td>« Dernier de la classe » perdu.</td></tr>
+  <tr><td>7</td><td class="num">1</td><td class="num">3</td><td>Terrorisme devenu « troisième commandement ».</td></tr>
+  <tr><td>8</td><td class="num">1</td><td class="num">3</td><td>UEMOA devenue la loi de Moïse.</td></tr>
+  <tr><td>9</td><td class="num">2</td><td class="num">3</td><td>Un transitaire devient un traiteur.</td></tr>
+  <tr><td>10</td><td class="num">1</td><td class="num">3</td><td>Une stratégie secrète devient une dispute.</td></tr>
+  <tr><td>11</td><td class="num">1</td><td class="num">4</td><td>Un remerciement de malade devient un conseil aux patients.</td></tr>
+  <tr><td>12</td><td class="num">1</td><td class="num">4</td><td>La volonté politique devient une création.</td></tr>
+  <tr><td>13</td><td class="num">1</td><td class="num">2</td><td>Les fronts militaires deviennent un arbre. Français cassé.</td></tr>
+  <tr><td>14</td><td class="num">2</td><td class="num">3</td><td>Dates justes, le deuil de Solhan devient un tsunami.</td></tr>
+  <tr><td>15</td><td class="num">3</td><td class="num">4</td><td>Nom juste, États-Unis devenus Chine.</td></tr>
+  <tr><td>16</td><td class="num">1</td><td class="num">3</td><td>Un match à Bobo devient le club du père.</td></tr>
+  <tr><td>17</td><td class="num">1</td><td class="num">3</td><td>« Faire de même » devient « aller chez eux ».</td></tr>
+  <tr><td>18</td><td class="num">5</td><td class="num">5</td><td>Ciné Nerwaya, 4 au 8 juin 2021 : juste.</td></tr>
+  <tr><td>19</td><td class="num">2</td><td class="num">3</td><td>La gendarmerie devient un officier romain.</td></tr>
+  <tr><td>20</td><td class="num">3</td><td class="num">4</td><td>2&nbsp;000 et 2018 restent ; la traite devient la pauvreté.</td></tr>
+</table>
+<p>Somme du sens : 37, soit 1,85. Somme de la fluidité : 67, soit 3,35. Cinq phrases seulement atteignent 3 ou plus en sens (n° 3, 5, 15, 18 et 20). Les quinze autres sont à 1 ou 2. La phrase fluide et fausse est la règle, pas l’exception.</p>
+
+<h2>5. Ce que le nettoyage change, et ce qu’il ne change pas</h2>
+<p>Le train passé au modèle contient 2&nbsp;471 paires, sur 2&nbsp;493 au départ. On en a retiré 21 dont le français est déjà dans le dev (15 phrases) ou dans le test (6 phrases), et 1 doublon exact (« Elle n’est pas seule ! »). Le mooré de ces lignes n’était pas le même : la dépêche a été traduite deux fois. Les enlever évite d’apprendre la source du test. Vingt-deux lignes sur 2&nbsp;493 ne peuvent pas, à elles seules, faire monter un BLEU de façon visible. Le filtre est donc une question de validité. L’ablation, même graine et même vocabulaire, sert à le vérifier plutôt qu’à chercher un gain.</p>
+<p>L’autre choix qui change les caractères, pas le score de façon artificielle, est le passage en Unicode composé. Le train mooré brut a 18&nbsp;591 signes combinants ; après normalisation il en reste 226, et 2&nbsp;250 lignes changent. Le test en a déjà presque aucun. Sans cela, le modèle aurait appris une graphie que le test n’utilise pas, et le chrF aurait compté cette différence comme une erreur. On n’a pas réécrit les tons au-delà de cette forme.</p>
+<p>On n’a pas ajouté les 2,2 millions de paires anglaises–mooré de NLLB ni les 3 millions de paires Glosbe. La première ressource contient 830 phrases mooré distinctes du test. La seconde est une traduction automatique. Les deux auraient pu gonfler un score, ou le casser, pour de mauvaises raisons. FLORES n’est pas dans le train non plus : son recouvrement exact avec le test MAFAND est nul, donc l’écart entre les deux jeux mesure le domaine, pas une fuite.</p>
+
+<h2>6. Ce qu’un affinage devrait tester</h2>
+<p>Le zéro-shot est le bon point de départ, pas la fin. Adelani et al. montrent qu’affiner sur quelques milliers de phrases d’actualité fait bouger les scores quand la langue est déjà dans le modèle, ou qu’on lui prête un code. Ici, l’affinage n’a pas été lancé : un passage sur les 600 millions de paramètres ne tient pas dans le temps d’un CPU d’ordinateur portable. Le protocole, s’il y a un GPU, est déjà fixé, pour ne pas le régler après avoir vu le test.</p>
+<p>On reprend le train de 2&nbsp;471 paires et le dev officiel. On affine NLLB-200-distilled-600M, ou seulement des couches basses ajoutées (LoRA), avec arrêt sur le chrF++ des 1&nbsp;492 phrases de dev, une seule graine. Le test MAFAND et FLORES devtest ne servent qu’à la mesure finale, dans les deux sens, avec la même signature sacreBLEU que le tableau ci-dessus. On publie le avant (zéro-shot) et le après. Si le gain est de un ou deux points, on le dit. On ne mélange toujours pas FLORES ni le bitexte miné : 830 phrases du test y sont déjà.</p>
+<p>Même amélioré, le système resterait un brouillon. Les erreurs de cette page — solhan et les disciples, les femmes et la soumission, l’UEMOA et Moïse — ne disparaîtront pas toutes parce que le BLEU aura pris deux points. La relecture humaine reste dans le protocole, et il faudra un locuteur du mooré pour le sens des sorties vers le mooré, ce qui n’a pas été fait ici.</p>
+
+<h2>7. Limites et éthique</h2>
+<p>Le modèle est utile comme brouillon sur la presse, pas comme traduction. Il invente un cadre religieux, il raccourcit les bilans humains, il se trompe sur les institutions (UEMOA, COP, forces spéciales) et il peut introduire un stéréotype absent de la source. On ne l’utilise pas pour la santé, le droit, ni une décision. La démo affiche : « traduction automatique expérimentale, à vérifier par un locuteur ».</p>
+<p>Les traductions MAFAND sont en CC BY-NC 4.0. FLORES sert seulement à mesurer. Le bitexte miné NLLB n’est pas dans l’entraînement : 830 des 1&nbsp;574 phrases mooré du test y figurent déjà. L’int8 et le faisceau 1 baissent peut-être le score de un à deux points de chrF++ par rapport à un faisceau 4 en précision pleine ; l’essai sur le dev donne l’ordre de grandeur, pas une correction à ajouter au test. Aucun locuteur mossi n’a relu le sens des sorties vers le mooré : c’est le manque principal, et les catégories de cette section ne le remplacent pas.</p>
+<h2>8. Cinq minutes à l’oral</h2>
+<p>La démarche, d’abord. Quatre corpus lus, un seul retenu pour apprendre. MAFAND est de la presse traduite par des locuteurs, licence CC BY-NC 4.0, effectifs vérifiés un à un (2&nbsp;493 / 1&nbsp;492 / 1&nbsp;574, moyennes 25,7 et 24,9). FLORES sert de second test. Le bitexte miné est écarté parce que 830 phrases mooré du test y sont déjà, et Glosbe parce que c’est une autre machine.</p>
+<p>Les résultats, ensuite. NLLB zéro-shot : 2,37 BLEU et 22,86 chrF vers le mooré, 4,67 BLEU et 23,88 chrF vers le français, sacreBLEU 2.6.0. C’est au-dessus du M2M-100 affiné d’Adelani et al., qui ne connaissait pas la langue. Le petit réseau parti de zéro est à 0,01 BLEU : il répète « na ». Le préentraînement est donc le choix, pas un ornement.</p>
+<p>Les limites, pour finir. Le sens moyen sur 20 phrases françaises est 1,9 / 5, la fluidité 3,4 / 5. Le français fluide cache des contresens, dont un stéréotype sur les femmes et des hallucinations religieuses sur Solhan. Pas de locuteur mossi pour l’autre sens. Le système est un brouillon de presse, avec l’avertissement affiché, pas un outil de décision.</p>
+<p class="meta">Adelani et al., NAACL 2022. NLLB Team, 2022. Post, WMT 2018. Kudo et Richardson, EMNLP 2018. Scripts et signatures : resultats/scores.json, resultats/nllb/meta.json.</p>
+</body>
+</html>

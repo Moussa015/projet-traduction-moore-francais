@@ -1,0 +1,21 @@
+{
+  "fr-mos": {
+    "n": 1574,
+    "chrf_moyen_phrase": 21.22,
+    "hyp_vide": 0,
+    "ratio_sous_0_5": 20,
+    "ratio_au_dessus_1_5": 548,
+    "chiffre_manquant": 163,
+    "copie_source_au_dessus_0_4": 23
+  },
+  "mos-fr": {
+    "n": 1574,
+    "chrf_moyen_phrase": 21.34,
+    "hyp_vide": 1,
+    "ratio_sous_0_5": 94,
+    "ratio_au_dessus_1_5": 172,
+    "chiffre_manquant": 160,
+    "copie_source_au_dessus_0_4": 23
+  },
+  "candidats": 30
+}

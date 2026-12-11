@@ -1,0 +1,9 @@
+torch
+transformers
+sentencepiece
+sacrebleu
+ctranslate2
+pandas
+gradio
+huggingface_hub
+protobuf

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Poids du modèle : trop lourds pour GitHub (limite 100 Mo par fichier).
+# Le script src/translate_nllb.py les retélécharge.
+models/nllb-600M-hf/
+models/nllb-600M-int8/
+
+# Archives brutes volumineuses. Les TSV préparés et l'audit restent dans le dépôt.
+data/raw/nllb/
+data/raw/flores200_dataset.tar.gz

@@ -1,0 +1,31 @@
+n	direction	id	categorie	commentaire
+1	fr-mos	mafand-test-0899	source cassée	La source est « » ; le modèle invente une phrase.
+2	fr-mos	mafand-test-0159	boucle	« Bonjour ! » devient « mi mi mi ».
+3	fr-mos	mafand-test-0828	nom propre	Alexandrie et Rabat deviennent « A A A ».
+4	fr-mos	mafand-test-1017	boucle	« tol n tol » jusqu'à la limite de longueur.
+5	fr-mos	mafand-test-0453	boucle	« tõog n tõog » sur une énumération d'acteurs.
+6	fr-mos	mafand-test-1272	nombre	Le 5 juin 2021 disparaît dans une boucle.
+7	fr-mos	mafand-test-1035	omission	La proclamation de novembre est perdue.
+8	fr-mos	mafand-test-0708	omission	La fête des masques devient une boucle.
+9	fr-mos	mafand-test-0041	nombre	Les neuf composantes du plan OBAR ne sont pas là.
+10	fr-mos	mafand-test-0084	nombre	« 3 ou 4 ans » est partiellement réécrit en mots.
+11	fr-mos	mafand-test-0086	omission	« Six mois » disparaît.
+12	fr-mos	mafand-test-0090	nombre	Le décret du 2 juin part en boucle sur « naan ».
+13	fr-mos	mafand-test-0094	hallucination	Le RSP est relié à Jéhovah ; le sigle est recopié en anglais.
+14	fr-mos	mafand-test-1273	nom propre	Les noms et la 16e minute restent, l'ordre de la phrase non.
+15	mos-fr	mafand-test-0159	faux sens	« Ne yibeoogo » devient « Le matin » au lieu de « Bonjour ».
+16	mos-fr	mafand-test-1405	source cassée	Un mot, « pʋgbo », face à la référence « Courses-poursuites ».
+17	mos-fr	mafand-test-1288	boucle	Un score de 2-1 devient « bat bat bat ».
+18	mos-fr	mafand-test-0325	faux sens	Des dons en mobile money deviennent « un denier ou un sac ».
+19	mos-fr	mafand-test-0453	omission	La liste d'acteurs devient « beaucoup de monde ».
+20	mos-fr	mafand-test-0456	faux sens	L'accès des PME au crédit devient « rester calmes ».
+21	mos-fr	mafand-test-0001	hallucination	2019 et le terrorisme deviennent « il y a 2 000 ans ».
+22	mos-fr	mafand-test-0002	hallucination	132 morts à Solhan deviennent la révolte de Satan.
+23	mos-fr	mafand-test-0007	nombre	Le plan de 2019 devient « des milliers d'années ».
+24	mos-fr	mafand-test-0088	nombre	Le 16 juin 2021 devient « 16 000 ans ».
+25	mos-fr	mafand-test-0458	nom propre	Sinergi Burkina est située « en Chine ».
+26	mos-fr	mafand-test-0837	hallucination	Les Burkinabè d'Alexandrie deviennent des Juifs.
+27	mos-fr	mafand-test-1050	faux sens	Chômage des jeunes et économie numérique deviennent des accords de travail.
+28	mos-fr	mafand-test-0356	faux sens	L'hôtellerie devient des gens qui pleurent en mangeant.
+29	mos-fr	mafand-test-0255	hallucination	Un projet pour les femmes devient une soumission aux maris.
+30	mos-fr	mafand-test-0020	hallucination	Les causes du terrorisme deviennent le troisième commandement.

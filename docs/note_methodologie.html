@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Note de méthodologie — mooré ↔ français</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1c2430; font-family: "Segoe UI", Calibri, sans-serif; font-size: 10.4pt; line-height: 1.34; }
+  h1 { font-size: 16pt; margin: 0 0 2px; color: #14315c; }
+  h2 { font-size: 11.5pt; margin: 9px 0 3px; color: #14315c; border-bottom: 1px solid #d5deea; }
+  p { margin: 0 0 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 9.3pt; }
+  th { background: #14315c; color: white; text-align: left; padding: 3px 5px; font-weight: 600; }
+  td { padding: 3px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f6f8fb; }
+  .meta { color: #526072; font-size: 9.5pt; margin-bottom: 6px; }
+  .src { font-size: 8.6pt; color: #3d4a5c; }
+  strong { font-weight: 650; }
+</style>
+</head>
+<body>
+<h1>Note de méthodologie</h1>
+<p class="meta">Traduction automatique mooré ↔ français · projet de master · les choix ci-dessous sont fixés avant de regarder le test.</p>
+
+<h2>1. Objectif</h2>
+<p>Il s’agit de produire une traduction dans les deux sens, de dire pourquoi chaque choix est fait, et de mesurer sans fuite. Le mooré (mossi) est une langue peu dotée, à tons, en écriture latine, d’ordre sujet-verbe-objet, parlée surtout au Burkina Faso (Adelani et al., 2022). Avec environ 2&nbsp;500 phrases d’actualité, un réseau parti de zéro reste faible : c’est le résultat central de l’article qui fournit le corpus.</p>
+<p>Adelani et al. (NAACL 2022, tableaux 3 et 4) affinent des modèles qui ne contiennent pas le mooré. Leur meilleur système, M2M-100, atteint <strong>1,0 BLEU et 16,7 chrF</strong> en français → mooré, et <strong>2,8 BLEU et 17,7 chrF</strong> en mooré → français, sur la presse. NLLB-200, la même année, couvre explicitement le code <span class="src">mos_Latn</span> (NLLB Team, 2022). Le système de référence est donc ce modèle, utilisé sans réentraînement. Le second système est un petit Transformer entraîné seulement sur MAFAND, pour mesurer le gain du préentraînement.</p>
+
+<h2>2. Données retenues</h2>
+<table>
+  <tr><th>Corpus</th><th>Décision</th><th>Raison mesurée</th></tr>
+  <tr><td>MAFAND-MT fr-mos</td><td>Entraînement, dev, test</td><td>Presse, traduction humaine, CC BY-NC 4.0. Effectifs vérifiés : 2&nbsp;493 / 1&nbsp;492 / 1&nbsp;574. Moyennes de mots : 25,7 et 24,9, comme dans le sujet.</td></tr>
+  <tr><td>FLORES-200 fra–mos</td><td>Évaluation seule</td><td>997 + 1&nbsp;012 phrases, CC BY-SA 4.0. Zéro recouvrement exact avec le test MAFAND. Domaine wiki, texte d’abord écrit en anglais.</td></tr>
+  <tr><td>NLLB miné en–mos (OPUS)</td><td>Écarté</td><td>2&nbsp;197&nbsp;850 paires, licence ODC-By sur la base. Bruit, anglais et non français. 830 phrases mooré du test sur 1&nbsp;574 y figurent déjà.</td></tr>
+  <tr><td>cidjeu/french-moore-parallel</td><td>Écarté</td><td>3&nbsp;000&nbsp;040 paires produites par Glosbe, licence « other ». Confiance moyenne 0,57 sur 30 lignes. Ce n’est pas une traduction humaine.</td></tr>
+</table>
+<p>Le découpage officiel est conservé. Un nouveau tirage rendrait les scores incomparables au dépôt et pourrait mélanger le test. Le script <span class="src">src/prepare_data.py</span> ne fait donc pas un second découpage : il vérifie l’alignement, normalise, et retire des fuites <em>du train seulement</em>.</p>
+<p><strong>Normalisation.</strong> Unicode NFC. Le train mooré brut contient 18&nbsp;591 signes combinants ; après NFC il en reste 226, et 2&nbsp;250 lignes sur 2&nbsp;493 changent. Le test n’en a presque pas (5 signes, 2 lignes modifiées). Sans cette étape, l’entraînement et le test ne verraient pas les mêmes caractères. On ne réécrit pas l’orthographe au-delà de NFC : les variantes de tons font partie de la langue, et une règle inventée fausserait le chrF.</p>
+<p><strong>Fuites.</strong> Après mise en minuscules, apostrophes unifiées et espaces ramenés à un seul, 15 phrases françaises du dev sont déjà dans le train (le sujet en annonce 15) et 6 phrases françaises du test (le sujet en annonce 5). Le côté mooré de ces paires ne coïncide pas : c’est la même dépêche, traduite deux fois. Ces 21 lignes, plus 1 doublon exact de paire (« Elle n’est pas seule ! », lignes 940 et 941), sortent du train. Le dev et le test restent entiers. Le sujet parle de 18 doublons dans le train : on en mesure 19 si l’on compte les répétitions du français seul, 7 pour le mooré seul, et 1 seule paire identique des deux côtés. Le chiffre dépend de la définition ; les trois sont dans <span class="src">data/stats/audit.json</span>.</p>
+<p>On ne coupe pas les segments qui collent deux phrases (« album.Deux », 125 lignes françaises du train). La frontière n’est pas alignée : certaines lignes mooré contiennent encore du français non traduit. Couper au point créerait de fausses paires.</p>
+
+<h2>3. Modèles et calcul</h2>
+<p>La machine utilisée n’a pas de GPU NVIDIA (Intel i7-1065G7, 24&nbsp;Go de mémoire). Affiner les 600 millions de paramètres de NLLB sur ce processeur n’entre pas dans le temps du projet. On le dit avant de lancer, et on évalue deux systèmes qui s’exécutent vraiment.</p>
+<p><strong>Système A.</strong> <span class="src">facebook/nllb-200-distilled-600M</span>, zéro-shot, codes <span class="src">fra_Latn</span> et <span class="src">mos_Latn</span>, quantifié en int8 (CTranslate2) pour tenir sur le CPU. Le faisceau est choisi sur 20 phrases du dev, pas sur le test : le faisceau 4 gagne 1,3 chrF++ (21,14 contre 19,82) mais prend 3,2 fois plus de temps (46,8 s contre 14,5 s). Le test entier est donc décodé en faisceau 1. La quantification est déclarée : elle peut bouger un score de quelques dixièmes.</p>
+<p><strong>Système B.</strong> Transformer de 2 couches, dimension 128, 866&nbsp;304 paramètres, vocabulaire SentencePiece unigram de 1&nbsp;500 pièces appris seulement sur le train nettoyé (Kudo et Richardson, 2018). Lot de 64, arrêt anticipé sur le chrF++ de 120 phrases de dev tirées une fois (graine 123). Décodage glouton, avec une pénalité si le même symbole se répète. Le test ne sert ni à choisir l’époque, ni la taille.</p>
+<p><strong>Plancher.</strong> L’hypothèse égale à la source. Si le petit modèle ne bat pas cette copie, le rapport le dira.</p>
+
+<h2>4. Évaluation</h2>
+<p>sacreBLEU, chrF (recouvrement de caractères) et chrF++ (avec ordre des mots), signature complète de l’outil (Post, 2018). Les deux sens. Le chiffre officiel est le test MAFAND. FLORES devtest mesure le hors-domaine. Trente sorties de NLLB sont classées à la main. Vingt phrases mooré → français sont notées par un lecteur francophone : le sens est jugé par rapport à la référence française, la fluidité sur la phrase produite. Aucun locuteur natif du mooré n’a noté le sens des sorties français → mooré. Ce manque n’est pas comblé par une note inventée. Des comptes automatiques (chiffres absents, rapport de longueur, mots de la source recopiés) portent sur tout le test.</p>
+
+<h2>5. Amélioration, démo, suite</h2>
+<p>Le bonus est le même petit modèle, la même graine et le même vocabulaire, en français → mooré, entraîné une fois sur le train brut et une fois sur le train filtré. La différence sur le test est le avant/après. Retirer une vingtaine de lignes peut ne rien changer au score : ce sera alors le résultat, et le filtre reste justifié par la fuite, pas par le gain.</p>
+<p>La démo charge le modèle A. Elle affiche en permanence : « traduction automatique expérimentale, à vérifier par un locuteur ». Le domaine vu à l’entraînement est la presse. Le système se trompe sur le dialogue, la santé et l’agriculture. Il ne sert pas à une décision. Les traductions MAFAND sont en CC BY-NC 4.0 ; le bitexte miné n’est pas redistribué, seulement audité.</p>
+<p>Si un GPU est disponible ensuite, l’étape suivante est l’affinage de NLLB sur le train nettoyé, avec le même dev et les mêmes tests. Rien dans le protocole ne devra être recalculé sur le test pour choisir cet affinage.</p>
+<p class="src">Adelani, D. I. et al. (2022). A Few Thousand Translations Go a Long Way! NAACL. · NLLB Team (2022). No Language Left Behind. Nature / arXiv:2207.04672. · Post, M. (2018). A Call for Clarity in Reporting BLEU Scores. WMT. · Kudo, T. et Richardson, J. (2018). SentencePiece. EMNLP. · Dépôt MAFAND : github.com/masakhane-io/lafand-mt, data/text_files/fr-mos. · FLORES-200 : dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz, CC BY-SA 4.0.</p>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "direction": "mos-fr",
+  "train": "data/processed/train.tsv",
+  "n_train": 2471,
+  "n_test": 1574,
+  "vocab": 1500,
+  "d_model": 128,
+  "layers": 2,
+  "dropout": 0.2,
+  "epochs_run": 9,
+  "best_dev_chrf_300": 5.7,
+  "decodage": "glouton",
+  "seed": 13,
+  "minutes": 11.93,
+  "parametres": 866304,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 6.7578,
+      "dev_chrf": 0.47,
+      "lr": 0.0007800000000000001
+    },
+    {
+      "epoch": 2,
+      "loss": 5.8896,
+      "dev_chrf": 4.36,
+      "lr": 0.0005728918992315464
+    },
+    {
+      "epoch": 3,
+      "loss": 5.8227,
+      "dev_chrf": 0.35,
+      "lr": 0.000467764276963749
+    },
+    {
+      "epoch": 4,
+      "loss": 5.6285,
+      "dev_chrf": 5.7,
+      "lr": 0.0004050957468334667
+    },
+    {
+      "epoch": 5,
+      "loss": 5.3856,
+      "dev_chrf": 5.32,
+      "lr": 0.0003623286509262707
+    },
+    {
+      "epoch": 6,
+      "loss": 5.2472,
+      "dev_chrf": 4.76,
+      "lr": 0.00033075929223788924
+    },
+    {
+      "epoch": 7,
+      "loss": 5.1743,
+      "dev_chrf": 3.41,
+      "lr": 0.00030622360094038117
+    },
+    {
+      "epoch": 8,
+      "loss": 5.135,
+      "dev_chrf": 3.41,
+      "lr": 0.0002864459496157732
+    },
+    {
+      "epoch": 9,
+      "loss": 5.1118,
+      "dev_chrf": 3.41,
+      "lr": 0.00027006383122231116
+    }
+  ]
+}

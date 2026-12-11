@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiches de corpus — mooré ↔ français</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 13mm 13mm; }
+  body { margin: 0; color: #1c2430; font-family: "Segoe UI", Calibri, sans-serif; font-size: 10.2pt; line-height: 1.33; }
+  h1 { font-size: 16pt; margin: 0 0 2px; color: #14315c; }
+  h2 { font-size: 12.5pt; margin: 11px 0 3px; color: #14315c; page-break-after: avoid; }
+  p { margin: 0 0 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 3px 0 6px; font-size: 9.4pt; }
+  th { background: #14315c; color: white; text-align: left; padding: 3px 5px; }
+  td { padding: 3px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  td:first-child { width: 28%; font-weight: 650; color: #14315c; }
+  .keep { color: #0d6b3d; font-weight: 700; }
+  .drop { color: #9a3412; font-weight: 700; }
+  .ex { font-size: 9pt; background: #f6f8fb; padding: 4px 6px; margin: 3px 0 6px; }
+  .meta { color: #526072; font-size: 9.4pt; }
+</style>
+</head>
+<body>
+<h1>Fiches de corpus</h1>
+<p class="meta">Quatre ressources lues pour le projet. Les effectifs et les fuites sont recalculés sur les fichiers, pas repris du sujet. Les échantillons de 30 lignes sont dans <span>data/stats/</span>.</p>
+
+<h2>1. MAFAND-MT français–mooré — <span class="keep">retenu</span></h2>
+<table>
+  <tr><th>Champ</th><th>Constat</th></tr>
+  <tr><td>Source</td><td>Masakhane, dépôt lafand-mt, dossier data/text_files/fr-mos. Adelani et al., NAACL 2022. Actualités de Burkina24 et LeFaso, traduites par des locuteurs natifs.</td></tr>
+  <tr><td>Taille</td><td>Train 2&nbsp;493, dev 1&nbsp;492, test 1&nbsp;574 paires. Mots moyens, train : français 25,70, mooré 24,89. Dev : 23,76 et 23,44. Test : 22,81 et 19,94. Ces chiffres reproduisent le sujet (25,7 / 24,9 / 23,8 / 23,4 / 22,8 / 19,9).</td></tr>
+  <tr><td>Domaine</td><td>Presse : sport, politique, société, coopération. L’échantillon de 30 lignes du train (graine 42) parle de centres de formation, de meetings, de la Fondation Kimi, de sanctions du CSC, de jeunes et d’entrepreneuriat.</td></tr>
+  <tr><td>Alignement</td><td>Les fichiers ont le même nombre de lignes. Rapport médian des longueurs : 1,0. Mais 44 paires du train ont un rapport hors de [0,4 ; 2,5]. Exemple, ligne 98 : le mooré continue en français non traduit (« Nous avons appris des politiciens professionnels… »). 125 lignes françaises collent deux phrases sans espace (« album.Deux »). On ne les coupe pas : la coupure ne tomberait pas au même endroit des deux côtés.</td></tr>
+  <tr><td>Orthographe</td><td>Latin, avec ɛ, ɩ, ʋ, voyelles nasales et tons. Le train mooré est surtout en forme décomposée : 18&nbsp;591 signes combinants, 2&nbsp;250 lignes changent par une simple mise en forme composée (NFC). Le test est déjà presque composé (2 lignes). C’est la raison du NFC appliqué partout.</td></tr>
+  <tr><td>Licence</td><td>CC BY-NC 4.0 pour les traductions. Les articles français gardent la licence de leur site. Usage pédagogique, pas de republication commerciale.</td></tr>
+  <tr><td>Qualité</td><td>Traduction humaine, domaine cohérent. Défauts réels : segments trop longs ou trop courts, français laissé dans la ligne mooré, noms propres aux graphies variables (Kamou Malo / Kambou MALO). Assez propre pour entraîner, pas assez pour se passer d’une relecture.</td></tr>
+  <tr><td>Recouvrement</td><td>15 phrases françaises distinctes du dev, et 6 du test, sont déjà dans le train. Le mooré de ces lignes n’est pas le même : la source a été traduite deux fois. Elles sont retirées du train (21 lignes de fuite + 1 doublon exact). Le test n’est pas modifié.</td></tr>
+</table>
+
+<h2>2. FLORES-200 français–mooré — <span class="keep">évaluation seulement</span></h2>
+<table>
+  <tr><th>Champ</th><th>Constat</th></tr>
+  <tr><td>Source</td><td>Archive flores200_dataset.tar.gz (Meta / NLLB), fichiers dev et devtest, codes fra_Latn et mos_Latn. Goyal et al. pour FLORES, NLLB Team (2022) pour l’extension à 200 langues. Version gérée ensuite par OLDI sous le nom FLORES+ ; on évalue la publication FLORES-200, dont les fichiers sont publics sans demande d’accès.</td></tr>
+  <tr><td>Taille</td><td>Dev 997 phrases, devtest 1&nbsp;012. Mots moyens sur devtest : français 25,31, mooré 24,55. Même ordre de grandeur que MAFAND, donc un écart de score viendra du domaine, pas de la longueur.</td></tr>
+  <tr><td>Domaine</td><td>Wikinews, Wikijunior, Wikivoyage. L’échantillon (graine 42) parle de Trump et Erdoğan, de plumes de dinosaures, de matière noire. Rien de la presse burkinabè. Le texte a d’abord été écrit en anglais : le français et le mooré sont deux traductions.</td></tr>
+  <tr><td>Alignement</td><td>Une ligne, une phrase, les deux fichiers de même longueur. Lecture de 30 paires : le sens suit, avec des emprunts (dinosaur, kulɛɛr, barbule) quand le mot n’a pas d’équivalent usuel.</td></tr>
+  <tr><td>Orthographe</td><td>Même alphabet élargi que MAFAND, déjà en forme composée. Utile comme second témoin : un modèle qui n’a vu que la presse peut perdre les noms et les termes scientifiques.</td></tr>
+  <tr><td>Licence</td><td>CC BY-SA 4.0. Le jeu est fait pour évaluer, pas pour entraîner. On ne l’ajoute pas au train.</td></tr>
+  <tr><td>Recouvrement</td><td>Aucune phrase française ni mooré du test MAFAND n’est dans FLORES dev ni devtest, après la même normalisation que pour les fuites.</td></tr>
+</table>
+
+<h2>3. Bitexte miné NLLB anglais–mooré — <span class="drop">écarté</span></h2>
+<table>
+  <tr><th>Champ</th><th>Constat</th></tr>
+  <tr><td>Source</td><td>OPUS, NLLB v1, archive moses en-mos.txt.zip, elle-même tirée du minage publié avec NLLB (NLLB Team, 2022 ; Heffernan et al., 2022 pour LASER). 2&nbsp;197&nbsp;850 paires. La fiche Hugging Face allenai/nllb décrit la même ressource.</td></tr>
+  <tr><td>Taille</td><td>Mots moyens : anglais 8,35, mooré 10,08. Beaucoup plus court que la presse. 138&nbsp;002 paires en double. 172 lignes ont les deux côtés identiques.</td></tr>
+  <tr><td>Domaine</td><td>Web miné : versets, bribes de pages, listes. L’échantillon aléatoire de 30 lignes (graine 42, sur toute l’archive) mélange un verset (« I will not drink henceforth of this fruit of the vine »), des titres cassés (« The Master List of Top... ») et une ligne qui n’est pas du mooré (« Me ya tell you waa »).</td></tr>
+  <tr><td>Alignement</td><td>Souvent plusieurs anglais pour le même mooré. Exemple relevé pendant le contrôle de fuite : « I can watch football all day » et « I can play with a ball all day » partagent la même ligne mooré.</td></tr>
+  <tr><td>Licence</td><td>La base OPUS est en ODC-By : on peut la partager en citant la source, mais les textes eux-mêmes peuvent avoir d’autres droits. On ne la remet pas dans le rendu, seulement les comptes et huit exemples de fuite.</td></tr>
+  <tr><td>Recouvrement</td><td><strong>830 phrases mooré distinctes du test MAFAND, sur 1&nbsp;574, apparaissent dans ce bitexte</strong> (13&nbsp;216 lignes de l’archive). Le côté anglais ne recoupe pas le français du test. Entraîner dessus ferait voir au modèle plus de la moitié du mooré du test.</td></tr>
+  <tr><td>Décision</td><td>Mauvais couple de langues, bruit visible sur 30 lignes, et fuite massive vers le test. Écarté. C’est la raison la plus forte de ne pas « ajouter du volume ».</td></tr>
+</table>
+
+<h2>4. french-moore-parallel (Glosbe) — <span class="drop">écarté</span></h2>
+<table>
+  <tr><th>Champ</th><th>Constat</th></tr>
+  <tr><td>Source</td><td>huggingface.co/datasets/cidjeu/french-moore-parallel. Crawl de Wikipédia française, traduit par l’outil public Glosbe. La fiche annonce 3&nbsp;000&nbsp;040 paires, export du 14 août 2026. Colonne translator = glosbe.</td></tr>
+  <tr><td>Échantillon</td><td>30 lignes, trois tranches du visualiseur (indices 10&nbsp;000, 250&nbsp;000 et 1&nbsp;500&nbsp;000, dix lignes chacune). Confiance moyenne affichée par le corpus : 0,57.</td></tr>
+  <tr><td>Domaine</td><td>Encyclopédie, pas la presse burkinabè : vin portugais, ingénierie, Index.hu, caravagistes d’Utrecht. Hors du domaine du test.</td></tr>
+  <tr><td>Qualité</td><td>La traduction est automatique, et ça se voit. « Un homme et un autre, libr. » devient « Ned a yembr ne a to n be zaalem. » « Superstar!! » devient « Superstar!! yaa ». « Ingénierie mécanique » est rendu par « Masin masĩn dãmba », le mot répété. Une autre tranche, lue à part, traduit « ail » et « oignon » par le même mot. On n’apprendrait que les erreurs d’un autre système.</td></tr>
+  <tr><td>Licence</td><td>Marquée « other ». Wikipédia est en CC BY-SA, mais la couche mooré est une sortie de modèle, sans licence claire de redistribution. On ne télécharge pas les trois millions de lignes et on ne les joint pas au train.</td></tr>
+  <tr><td>Décision</td><td>Écarté. Le volume ne compense ni la licence incertaine, ni le fait que la cible a été produite par une machine.</td></tr>
+</table>
+
+<p class="meta">JW300 est cité par Adelani et al. (environ 216&nbsp;000 phrases mooré, domaine religieux). Il a été retiré des miroirs usuels pour une question de droits. Il n’est pas dans ces quatre fiches parce que les 30 lignes n’ont pas pu être lues. On ne l’utilise pas.</p>
+</body>
+</html>

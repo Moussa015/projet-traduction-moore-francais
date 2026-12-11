@@ -1,0 +1,688 @@
+{
+  "mafand": {
+    "depot": "https://github.com/masakhane-io/lafand-mt",
+    "chemin": "data/text_files/fr-mos",
+    "licence": "CC BY-NC 4.0 pour les traductions ; les textes français gardent la licence du site de presse",
+    "citation": "Adelani et al., NAACL 2022",
+    "stats_brutes": {
+      "train": {
+        "fr": {
+          "phrases": 2493,
+          "mots_moyenne": 25.7,
+          "mots_mediane": 22,
+          "chars_moyenne": 160.2,
+          "vides": 0,
+          "multi_phrases": 36,
+          "point_colle": 125
+        },
+        "mos": {
+          "phrases": 2493,
+          "mots_moyenne": 24.89,
+          "mots_mediane": 21,
+          "chars_moyenne": 125.9,
+          "vides": 0,
+          "multi_phrases": 129,
+          "point_colle": 8
+        },
+        "nfc_fr_modifiees": 13,
+        "nfc_mos_modifiees": 2250,
+        "combinants_mos": 18591,
+        "combinants_mos_apres_nfc": 226
+      },
+      "dev": {
+        "fr": {
+          "phrases": 1492,
+          "mots_moyenne": 23.76,
+          "mots_mediane": 22.0,
+          "chars_moyenne": 146.3,
+          "vides": 0,
+          "multi_phrases": 17,
+          "point_colle": 48
+        },
+        "mos": {
+          "phrases": 1492,
+          "mots_moyenne": 23.44,
+          "mots_mediane": 21.0,
+          "chars_moyenne": 116.9,
+          "vides": 0,
+          "multi_phrases": 52,
+          "point_colle": 5
+        },
+        "nfc_fr_modifiees": 1,
+        "nfc_mos_modifiees": 671,
+        "combinants_mos": 5095,
+        "combinants_mos_apres_nfc": 6
+      },
+      "test": {
+        "fr": {
+          "phrases": 1574,
+          "mots_moyenne": 22.81,
+          "mots_mediane": 19.0,
+          "chars_moyenne": 139.3,
+          "vides": 0,
+          "multi_phrases": 29,
+          "point_colle": 70
+        },
+        "mos": {
+          "phrases": 1574,
+          "mots_moyenne": 19.94,
+          "mots_mediane": 16.0,
+          "chars_moyenne": 98.6,
+          "vides": 0,
+          "multi_phrases": 210,
+          "point_colle": 5
+        },
+        "nfc_fr_modifiees": 0,
+        "nfc_mos_modifiees": 2,
+        "combinants_mos": 5,
+        "combinants_mos_apres_nfc": 3
+      }
+    },
+    "doublons_train": {
+      "paires_en_double": 1,
+      "exemples_paires": [
+        {
+          "ligne": 941,
+          "premiere": 940,
+          "fr": "Elle n’est pas seule !"
+        }
+      ],
+      "francais_repete": 19,
+      "moore_repete": 7
+    },
+    "fuites": {
+      "retirees_fuite_ou_vide": 21,
+      "retirees_doublon": 1,
+      "paire_dans_dev": 0,
+      "fr_dans_dev": 15,
+      "mos_dans_dev": 0,
+      "paire_dans_test": 0,
+      "fr_dans_test": 6,
+      "mos_dans_test": 0,
+      "cote_vide": 0,
+      "chevauchement_non_exclusif": {
+        "fr_dev": 15,
+        "mos_dev": 0,
+        "fr_test": 6,
+        "mos_test": 0,
+        "paire_dev": 0,
+        "paire_test": 0
+      },
+      "chevauchement_phrases_uniques": {
+        "fr_dev": 15,
+        "mos_dev": 0,
+        "fr_test": 6,
+        "mos_test": 0,
+        "paire_dev": 0,
+        "paire_test": 0
+      },
+      "exemples": [
+        {
+          "ligne": 231,
+          "raison": "fr_dans_test",
+          "fr": "Notre inquiétude est d’autant plus grande qu’il y a juste quelques jours sur la base d’un simple fake news, il a été donné à voir une forte violence déployée par une catégorie d’Ivoiriens à l’encontre de la communauté ni",
+          "mos": "Tõnd rabeem yaa tɩ koees sẽn yi sẽn ka kaoose, Kodivoaar tẽng kamb yik n kẽe ne Nizɛɛr tẽng kamb sẽn be Abigɛ ne tẽns a taab pʋga."
+        },
+        {
+          "ligne": 232,
+          "raison": "fr_dans_test",
+          "fr": "Malheureusement, cette situation a engendré un décès de nationalité nigérienne, plus d’une vingtaine de blessés et de nombreux dégâts matériels.",
+          "mos": "Zubʋkã, yel-kãngã kɩtame tɩ sãang wʋsg maane, tɩ Nizɛɛr tẽng kamb wʋsg yõy yi, tɩ neb sõor sẽn yɩɩd pissi pogl tɩ b poglga ya kãsemse."
+        },
+        {
+          "ligne": 233,
+          "raison": "fr_dans_test",
+          "fr": "Fort heureusement la prompte et vigoureuse réaction de l’autorité en Côte d’Ivoire aura permis de stopper cette folie meurtrière avec en clé plusieurs arrestations et une condamnation déjà prononcée par la justice.",
+          "mos": "La zunoogã, Kodivoaar yõ-koglgã taoor dãmb sẽn yik n lʋɩɩs b toogã kɩtame tɩ zũnglgã yalse, n tol n yõg neb kẽer n tall n kẽng bʋʋd kaoob zĩigẽ."
+        },
+        {
+          "ligne": 234,
+          "raison": "fr_dans_test",
+          "fr": "C’est pour nous l’occasion de saluer la fraternité légendaire entre le Burkina Faso et la Côte d’Ivoire matérialisée par un Traité d’amitié et de coopération (TAC) sous la conduite actuelle des Présidents Roch Marc Chris",
+          "mos": "D rat n bẽda ka n pẽg zood ning sẽn Burkina Faaso ne Kodivoaar sʋk sẽn tũ ne tẽnsã yiibã taoor dãmb a Roch Marc Christian Kaboré ne a Alassane Dramane Ouattara sẽn tik nus ne taab b sẽn boond tɩ TAC."
+        },
+        {
+          "ligne": 236,
+          "raison": "fr_dans_test",
+          "fr": "La convergence citoyenne et panafricaine (CCP) et l’alliance pour la défense de la patrie (ADP) sont deux (2) organisations de la société civile burkinabè engagées dans la défense des droits humains.",
+          "mos": "Sula a yiibã CCP ne ADP yaa Burkina sula sẽn ka goosneer rẽnd sẽn yãk yam n na tʋm ninsaal yel-segdɩ wã wɛɛngẽ."
+        },
+        {
+          "ligne": 237,
+          "raison": "fr_dans_test",
+          "fr": "Tout en vous souhaitant bonne réception, veuillez agréer S.E.M l’ambassadeur, l’expression de notre haute considération.",
+          "mos": "D tagsdame tɩ y na n deega d sebrã la y na n kelga d koɛɛgã."
+        },
+        {
+          "ligne": 449,
+          "raison": "fr_dans_dev",
+          "fr": "Il s’est agi au cours de cette rencontre, de faire le point de la réception-bilan des activités de la mission chinoise de la formation professionnelle au Burkina Faso.",
+          "mos": "Tigs-kãnga zug sr sẽn kõ tɩ b paam n maan kʋmsg sẽn kẽed ne Sinoaama tʋʋm wɛɛngẽ."
+        },
+        {
+          "ligne": 450,
+          "raison": "fr_dans_dev",
+          "fr": "Après le rétablissement des relations diplomatiques entre la Chine populaire et le Burkina Faso en mai 2018, des projets ont été entamés par les partenaires dont le projet d’assistance technique aux centres de formation ",
+          "mos": "Burkĩna la Chine zoodã le b dɩkr sẽoog kiuug rasem yʋʋm 2018 loogr poorẽ, tɛɛnba zoe n sɩnga tʋʋm bɛd roog nins sẽn geta nus tʋʋma bãngr kũun zĩigẽ."
+        },
+        {
+          "ligne": 451,
+          "raison": "fr_dans_dev",
+          "fr": "Le projet a concerné six filières notamment la mécanique de précision, l’électromécanique, la maintenance automobile, l’électricité bâtiment, l’informatique et la plomberie sanitaire.",
+          "mos": "Porze kãnga tʋʋma tʋʋm nusa yoob pʋgẽ yaa mikanisẽemdo, kʋra la mikanisẽemdo, loɛɛba pʋgẽ teeda zãabo, rota bugm ninsg yɛɛla, ogdinatɛɛr dãmba bãngr tʋʋma la plõmberi"
+        },
+        {
+          "ligne": 452,
+          "raison": "fr_dans_dev",
+          "fr": "Ce fut le premier projet de coopération dans le domaine de l’enseignement professionnel après la reprise des relations diplomatiques entre les deux pays.",
+          "mos": "Yɩɩ pipi porze zoodã leb n dɩk loogr poorẽ sẽn kẽed ne nug-tʋʋma bãngr kũuni."
+        },
+        {
+          "ligne": 453,
+          "raison": "fr_dans_dev",
+          "fr": "Les deux phases du projet ont permis d’envoyer 18 experts professionnels et techniques au Burkina Faso, pour réaliser des travaux d’enseignement et de formation en matière d’éducation professionnelle.",
+          "mos": "Porze kãnga yĩng yɩɩme tɩ b wa ne bãng bɛd rãmb 18 sẽn kẽed ne tʋʋma la bãngra yɛll wɛɛngẽ Burkĩna Faso sẽn nan yɩll tɩ b tõog n maan yɩll tɩ b tõog n kõ zãmseg nins sẽn kẽed ne tʋʋm nusa bãngr kũun wɛɛgẽ."
+        },
+        {
+          "ligne": 454,
+          "raison": "fr_dans_dev",
+          "fr": "Plus de 700 jeunes techniciens dans divers domaines et spécialisations ont été formés.",
+          "mos": "Kom-bi-bɩɩs sõor sẽn ta 700 n paam bãngr tʋʋm nus toor-toor pʋgẽ wɛɛngẽ."
+        }
+      ]
+    },
+    "ratios": {
+      "train": {
+        "ratio_mots_fr_sur_mos_mediane": 1.0,
+        "ratio_hors_0_4_2_5": 44,
+        "exemples_ratio": [
+          {
+            "ligne": 98,
+            "ratio": 0.17,
+            "fr": "“Oui, nous avons appris de nos forces et mais surtout de nos faiblesses.",
+            "mos": "« n ye , tõnd bãnga d pãnga , la sẽn yɩɩda d pãn-komsma. Nous avons appris des politiciens professionnels et des ressorts d’un système politique qui se joue des"
+          },
+          {
+            "ligne": 145,
+            "ratio": 2.68,
+            "fr": "Diassebedi Yonli a confié que jusqu’à ce jour, la copie de la décision sur laquelle le juge de la cour d’appel devrait se fonder pour apprécier la qualification",
+            "mos": "A Diassebedi Yonli rɩka sɛbã n wilg bʋ-kaooda sẽn da tog n maan to-to la a sẽn ka maane."
+          },
+          {
+            "ligne": 309,
+            "ratio": 2.73,
+            "fr": "En pareille situation de couvre-feu et d’état d’urgence, le destin des populations, plus que dans n’importe quelles autres circonstances, est entre les mains de",
+            "mos": "Yell kangã pʋgẽ, nin-buiidã vɩɩma bee ne sodaasã nusẽ wakat fãa."
+          },
+          {
+            "ligne": 555,
+            "ratio": 5.73,
+            "fr": "Le Burkinabè, qui a en ligne de mire les JO, a toutes les chances d’offrir au Burkina Faso sa première médaille olympique.Loi portant délit d’apparence au Burki",
+            "mos": "Burkĩn-bilã sẽn tagsd Ze Olẽmpisksã , a tara zunoogo tι burkina paam pipi meday olẽmpik."
+          },
+          {
+            "ligne": 564,
+            "ratio": 9.75,
+            "fr": "En plus du thème principal à savoir « Le délit d’apparence, enjeux et défis de la répression », cinq sous thèmes ont été greffés à celui-ci dont la déclaration ",
+            "mos": "Sẽn paas koe-zu-kasẽnga , koe-zug-bãoonega nu n paase."
+          }
+        ]
+      },
+      "dev": {
+        "ratio_mots_fr_sur_mos_mediane": 1.0,
+        "ratio_hors_0_4_2_5": 8,
+        "exemples_ratio": [
+          {
+            "ligne": 152,
+            "ratio": 3.14,
+            "fr": "Quant au PDCI, le parti espère avoir la sympathie des militants et des responsables du FPI pour les joutes électorales à venir.",
+            "mos": "Sãan yaa ne PDCI, a ta-biisã yẽta"
+          },
+          {
+            "ligne": 350,
+            "ratio": 2.6,
+            "fr": "Par exemple, il y a le Rwanda qui a pris une double provision.",
+            "mos": "Makre, Rwanda rɩka noyã yiibu."
+          },
+          {
+            "ligne": 415,
+            "ratio": 3.43,
+            "fr": "Le Gouvernement apprécie à sa juste valeur la contribution efficace de la communauté internationale et des pays amis qui nous accompagnent dans cette lutte.",
+            "mos": "Gofneema pẽga tẽnga yãagdbã zab kãnga pʋga."
+          },
+          {
+            "ligne": 439,
+            "ratio": 3.0,
+            "fr": "du ralentissement des tueries de masse des populations innocentes,",
+            "mos": "nin-buiidã koob boogre"
+          },
+          {
+            "ligne": 1060,
+            "ratio": 0.38,
+            "fr": "Un match capital",
+            "mos": "yaa waggstaab sẽn yaa sõma hall sɩd sɩda."
+          }
+        ]
+      },
+      "test": {
+        "ratio_mots_fr_sur_mos_mediane": 1.106,
+        "ratio_hors_0_4_2_5": 51,
+        "exemples_ratio": [
+          {
+            "ligne": 67,
+            "ratio": 2.55,
+            "fr": "Le civil peut contribuer à la détection à distance des mouvements des groupes terroristes, par exemple par la télédétection ou par les renseignements sur le ter",
+            "mos": "Nebuida tõe n sõnga ne kɩbaya, n kõnt tẽng-n-gãand-bãani wã rãmba."
+          },
+          {
+            "ligne": 94,
+            "ratio": 3.11,
+            "fr": "Aussi, prenant le cas de l’ex-RSP (Régiment de sécurité présidentielle), chargé d’avoir été à la solde d’un pouvoir pour des missions pas catholiques, les inter",
+            "mos": "Rabeem beeme tɩ sull kãnga rawa yɩ wa RSP kʋdga(na-zakẽ sodaasa) ta tʋʋma ra pa tollẽ kẽn bãng."
+          },
+          {
+            "ligne": 98,
+            "ratio": 3.25,
+            "fr": "« Il faut construire une armée républicaine, qui protège les populations », suggèrent-ils, ajoutant qu’il y a des hommes au Burkina capables de faire face à la ",
+            "mos": "Nɛb bee tẽ-kãnga sẽn tõe tɩ yel-kãnsa fãa sa, boolɩ bãmb rãmba."
+          },
+          {
+            "ligne": 130,
+            "ratio": 0.38,
+            "fr": "- Le Certificat Inter Armes (CIA)",
+            "mos": "\"A le paama \"\"certificat inter armes\"\" sebr sẽn wilgda a bãngrã sẽn yaa zulung bug-raada wɛɛngẽ.\""
+          },
+          {
+            "ligne": 137,
+            "ratio": 3.0,
+            "fr": "Pour son chef d’équipe Neutralisation, Enlèvement et Destruction des Explosifs, il était aussi un très bon instructeur, aimant son travail et forçant l’admirati",
+            "mos": "A Naaba wilgame tɩ yaa sodaag sẽ da pidi."
+          }
+        ]
+      }
+    },
+    "inventaire_caracteres_mos_train": [
+      {
+        "char": "ã",
+        "nom": "LATIN SMALL LETTER A WITH TILDE",
+        "occurrences": 8608,
+        "combinant": false
+      },
+      {
+        "char": "ẽ",
+        "nom": "LATIN SMALL LETTER E WITH TILDE",
+        "occurrences": 7013,
+        "combinant": false
+      },
+      {
+        "char": "ʋ",
+        "nom": "LATIN SMALL LETTER V WITH HOOK",
+        "occurrences": 4831,
+        "combinant": false
+      },
+      {
+        "char": "ɩ",
+        "nom": "LATIN SMALL LETTER IOTA",
+        "occurrences": 3232,
+        "combinant": false
+      },
+      {
+        "char": "õ",
+        "nom": "LATIN SMALL LETTER O WITH TILDE",
+        "occurrences": 2317,
+        "combinant": false
+      },
+      {
+        "char": "ι",
+        "nom": "GREEK SMALL LETTER IOTA",
+        "occurrences": 1599,
+        "combinant": false
+      },
+      {
+        "char": "ɛ",
+        "nom": "LATIN SMALL LETTER OPEN E",
+        "occurrences": 1520,
+        "combinant": false
+      },
+      {
+        "char": "ĩ",
+        "nom": "LATIN SMALL LETTER I WITH TILDE",
+        "occurrences": 903,
+        "combinant": false
+      },
+      {
+        "char": "ũ",
+        "nom": "LATIN SMALL LETTER U WITH TILDE",
+        "occurrences": 788,
+        "combinant": false
+      },
+      {
+        "char": "͂",
+        "nom": "COMBINING GREEK PERISPOMENI",
+        "occurrences": 194,
+        "combinant": true
+      },
+      {
+        "char": "é",
+        "nom": "LATIN SMALL LETTER E WITH ACUTE",
+        "occurrences": 128,
+        "combinant": false
+      },
+      {
+        "char": "è",
+        "nom": "LATIN SMALL LETTER E WITH GRAVE",
+        "occurrences": 32,
+        "combinant": false
+      },
+      {
+        "char": "̃",
+        "nom": "COMBINING TILDE",
+        "occurrences": 31,
+        "combinant": true
+      },
+      {
+        "char": "Ã",
+        "nom": "LATIN CAPITAL LETTER A WITH TILDE",
+        "occurrences": 31,
+        "combinant": false
+      },
+      {
+        "char": "“",
+        "nom": "LEFT DOUBLE QUOTATION MARK",
+        "occurrences": 22,
+        "combinant": false
+      },
+      {
+        "char": "”",
+        "nom": "RIGHT DOUBLE QUOTATION MARK",
+        "occurrences": 22,
+        "combinant": false
+      },
+      {
+        "char": "Ẽ",
+        "nom": "LATIN CAPITAL LETTER E WITH TILDE",
+        "occurrences": 21,
+        "combinant": false
+      },
+      {
+        "char": "à",
+        "nom": "LATIN SMALL LETTER A WITH GRAVE",
+        "occurrences": 13,
+        "combinant": false
+      },
+      {
+        "char": "…",
+        "nom": "HORIZONTAL ELLIPSIS",
+        "occurrences": 10,
+        "combinant": false
+      },
+      {
+        "char": "ε",
+        "nom": "GREEK SMALL LETTER EPSILON",
+        "occurrences": 9,
+        "combinant": false
+      },
+      {
+        "char": "‘",
+        "nom": "LEFT SINGLE QUOTATION MARK",
+        "occurrences": 8,
+        "combinant": false
+      },
+      {
+        "char": "­",
+        "nom": "SOFT HYPHEN",
+        "occurrences": 5,
+        "combinant": false
+      },
+      {
+        "char": "°",
+        "nom": "DEGREE SIGN",
+        "occurrences": 5,
+        "combinant": false
+      },
+      {
+        "char": "ç",
+        "nom": "LATIN SMALL LETTER C WITH CEDILLA",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "ê",
+        "nom": "LATIN SMALL LETTER E WITH CIRCUMFLEX",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "ù",
+        "nom": "LATIN SMALL LETTER U WITH GRAVE",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "Ɛ",
+        "nom": "LATIN CAPITAL LETTER OPEN E",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "œ",
+        "nom": "LATIN SMALL LIGATURE OE",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "û",
+        "nom": "LATIN SMALL LETTER U WITH CIRCUMFLEX",
+        "occurrences": 3,
+        "combinant": false
+      },
+      {
+        "char": "î",
+        "nom": "LATIN SMALL LETTER I WITH CIRCUMFLEX",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ə",
+        "nom": "LATIN SMALL LETTER SCHWA",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ò",
+        "nom": "LATIN SMALL LETTER O WITH GRAVE",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "–",
+        "nom": "EN DASH",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ͻ",
+        "nom": "GREEK SMALL REVERSED LUNATE SIGMA SYMBOL",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ỹ",
+        "nom": "LATIN SMALL LETTER Y WITH TILDE",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "â",
+        "nom": "LATIN SMALL LETTER A WITH CIRCUMFLEX",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ƴ",
+        "nom": "LATIN SMALL LETTER Y WITH HOOK",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ź",
+        "nom": "LATIN SMALL LETTER Z WITH ACUTE",
+        "occurrences": 2,
+        "combinant": false
+      },
+      {
+        "char": "ô",
+        "nom": "LATIN SMALL LETTER O WITH CIRCUMFLEX",
+        "occurrences": 1,
+        "combinant": false
+      },
+      {
+        "char": "_",
+        "nom": "LOW LINE",
+        "occurrences": 1,
+        "combinant": false
+      }
+    ],
+    "train_conserve": 2471,
+    "train_initial": 2493
+  },
+  "flores": {
+    "archive": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "licence": "CC BY-SA 4.0",
+    "usage": "évaluation seulement",
+    "dev": 997,
+    "devtest": 1012,
+    "mots_fr_devtest": {
+      "phrases": 1012,
+      "mots_moyenne": 25.31,
+      "mots_mediane": 24.0,
+      "chars_moyenne": 155.8,
+      "vides": 0,
+      "multi_phrases": 141,
+      "point_colle": 2
+    },
+    "mots_mos_devtest": {
+      "phrases": 1012,
+      "mots_moyenne": 24.55,
+      "mots_mediane": 23.0,
+      "chars_moyenne": 123.1,
+      "vides": 0,
+      "multi_phrases": 160,
+      "point_colle": 7
+    }
+  },
+  "recouvrements": [
+    {
+      "comparaison": "MAFAND test contre FLORES devtest",
+      "fr_exact_normalise": 0,
+      "mos_exact_normalise": 0,
+      "exemples_fr": [],
+      "exemples_mos": []
+    },
+    {
+      "comparaison": "MAFAND test contre FLORES dev",
+      "fr_exact_normalise": 0,
+      "mos_exact_normalise": 0,
+      "exemples_fr": [],
+      "exemples_mos": []
+    },
+    {
+      "comparaison": "MAFAND train contre MAFAND dev",
+      "fr_exact_normalise": 15,
+      "mos_exact_normalise": 0,
+      "exemples_fr": [
+        "Il s’est agi au cours de cette rencontre, de faire le point de la réception-bilan des activités de la mission chinoise de la formation professionnelle au Burkina Faso.",
+        "Après le rétablissement des relations diplomatiques entre la Chine populaire et le Burkina Faso en mai 2018, des projets ont été entamés par les partenaires dont le projet d’assist",
+        "Le projet a concerné six filières notamment la mécanique de précision, l’électromécanique, la maintenance automobile, l’électricité bâtiment, l’informatique et la plomberie sanitai"
+      ],
+      "exemples_mos": []
+    },
+    {
+      "comparaison": "MAFAND train contre MAFAND test",
+      "fr_exact_normalise": 6,
+      "mos_exact_normalise": 0,
+      "exemples_fr": [
+        "Notre inquiétude est d’autant plus grande qu’il y a juste quelques jours sur la base d’un simple fake news, il a été donné à voir une forte violence déployée par une catégorie d’Iv",
+        "Malheureusement, cette situation a engendré un décès de nationalité nigérienne, plus d’une vingtaine de blessés et de nombreux dégâts matériels.",
+        "Fort heureusement la prompte et vigoureuse réaction de l’autorité en Côte d’Ivoire aura permis de stopper cette folie meurtrière avec en clé plusieurs arrestations et une condamnat"
+      ],
+      "exemples_mos": []
+    }
+  ],
+  "nllb": {
+    "present": true,
+    "archive": "data/raw/nllb/en-mos.txt.zip",
+    "octets": 87579462,
+    "fichiers": [
+      "README",
+      "LICENSE",
+      "NLLB.en-mos.en",
+      "NLLB.en-mos.mos",
+      "NLLB.en-mos.scores"
+    ],
+    "paires": 2197850,
+    "mots_en_moyenne": 8.35,
+    "mots_mos_moyenne": 10.08,
+    "vides": 0,
+    "cotes_identiques": 172,
+    "doublons_exact": 138002,
+    "recouvrement_test_mafand_cote_en_egal_fr": 0,
+    "recouvrement_test_mafand_cote_mos": 13216,
+    "recouvrement_test_mafand_mos_phrases_uniques": 830,
+    "test_mos_phrases": 1574,
+    "exemples_recouvrement_mos": [
+      {
+        "en": "I can watch football all day.",
+        "mos": "mam tõe gesã ball rar a ye zãng tele wã zugu."
+      },
+      {
+        "en": "We already knew the enemy.",
+        "mos": "Tõnd zoe n mii bɛwã na-kẽndre."
+      },
+      {
+        "en": "I can play with a ball all day.",
+        "mos": "mam tõe gesã ball rar a ye zãng tele wã zugu."
+      },
+      {
+        "en": "What makes you angry day-to-day?",
+        "mos": "Bõe kɩt tɩ yãmb yikd daar fãa?"
+      },
+      {
+        "en": "I know I could do so much.",
+        "mos": "Mam miime tɩ m da tõe n maana mogr sẽn yɩɩd woto."
+      },
+      {
+        "en": "I knew I could do a lot.",
+        "mos": "Mam miime tɩ m da tõe n maana mogr sẽn yɩɩd woto."
+      },
+      {
+        "en": "knew I could do a lot.",
+        "mos": "Mam miime tɩ m da tõe n maana mogr sẽn yɩɩd woto."
+      },
+      {
+        "en": "He does have knowledge.",
+        "mos": "A tara bãngre."
+      }
+    ],
+    "exemples_recouvrement_fr": [],
+    "echantillon": "reservoir aléatoire, graine 42, sur toute l'archive"
+  },
+  "glosbe": {
+    "source": "https://huggingface.co/datasets/cidjeu/french-moore-parallel",
+    "paires_annoncees": 3000040,
+    "echantillon": 30,
+    "methode_echantillon": "trois tranches du visualiseur (offsets 10000, 250000, 1500000), 10 lignes chacune",
+    "confiance_moyenne_echantillon": 0.568,
+    "lignes_avec_mot_immediatement_repere": 0
+  },
+  "sujet_enseignant": {
+    "train": 2493,
+    "dev": 1492,
+    "test": 1574,
+    "mots_fr_train": 25.7,
+    "mots_mos_train": 24.9,
+    "doublons_train_annonces": 18,
+    "dev_deja_dans_train": 15,
+    "test_deja_dans_train": 5
+  }
+}

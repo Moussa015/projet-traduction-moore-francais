@@ -1,0 +1,275 @@
+{
+  "num_rows_total": 3000040,
+  "rows": [
+    {
+      "row_idx": 10000,
+      "french": "Les relevés des registres commerciaux indique que c'était un vin blanc, produit à partir du cépage alvarinho et dans des vignes basses.",
+      "moore": "Sẽn kẽed ne koobã wɛɛngẽ, b wilgame tɩ yaa rã-bɩll sẽn yaa pɛɛlga, b sẽn yiis-a Alvarinho buudã pʋgẽ, la b sẽn yiis-a zĩig sẽn pa zãr ne rã-bɩllã.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.4824884533882141,
+      "quality_score": 0.7712260920897284
+    },
+    {
+      "row_idx": 10001,
+      "french": "Un homme et un autre, libr.",
+      "moore": "Ned a yembr ne a to n be zaalem.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5456762909889221,
+      "quality_score": 0.9243138528138528
+    },
+    {
+      "row_idx": 10002,
+      "french": "Ingénierie mécanique ;",
+      "moore": "Masin masĩn dãmba;",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5130573809146881,
+      "quality_score": 0.7984480519480519
+    },
+    {
+      "row_idx": 10003,
+      "french": "IGN note ces points et estime qu'en découle un effet de dynamisme.",
+      "moore": "IGN bãngame tɩ yel-kãense, la a tagsdame tɩ rẽ kɩtame tɩ b tar pãng n paasdẽ.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5378389954566956,
+      "quality_score": 0.8923701298701299
+    },
+    {
+      "row_idx": 10004,
+      "french": "Tour de Valladolid",
+      "moore": "Valladolid tãnsoogã",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6260940432548523,
+      "quality_score": 0.7889069264069264
+    },
+    {
+      "row_idx": 10005,
+      "french": "Parmi eux, une part importante exerce une autre activité professionnelle ou suit des études.",
+      "moore": "Sẽn yɩɩd fãa, b wʋsg tʋmda tʋʋm a taab wall b karemda.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5572824776172638,
+      "quality_score": 0.8464999999999999
+    },
+    {
+      "row_idx": 10006,
+      "french": "Plusieurs décisions récentes tendent vers la requalification en contrats de travail.",
+      "moore": "Sẽn nan pa kaoose, b yãka yam n na n lebg n zãms nebã tɩ b paam tʋʋm-noy n paase.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5405536890029907,
+      "quality_score": 0.847387839433294
+    },
+    {
+      "row_idx": 10007,
+      "french": "Index est un site web d'information hongrois, propriété de Index.hu Zrt.",
+      "moore": "Index yaa Hõngri kɩbayã web site, sẽn yaa Index.hu Zrt n so.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5658047497272491,
+      "quality_score": 0.8669004329004328
+    },
+    {
+      "row_idx": 10008,
+      "french": "De nombreuses péniches commerciales qui abritent bars et restaurants sont amarrées le long du quai.",
+      "moore": "So-kogendb wʋsg sẽn be koom-kogendẽ wã n be n be n kõt neb rɩɩbo.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.38852763175964355,
+      "quality_score": 0.8006558441558441
+    },
+    {
+      "row_idx": 10009,
+      "french": "Avec Gerrit van Honthorst et Hendrick ter Brugghen, il est l'un des principaux représentants de l'École caravagesque d'Utrecht.",
+      "moore": "Ne a Gerrit van Honthorst la a Hendrick ter Brugghen, a yɩɩ karẽn-bi-bɛd a ye sẽn zĩnd Utrecht karẽn-bi-bɛdã sʋka.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.742658257484436,
+      "quality_score": 0.8208506493506493
+    },
+    {
+      "row_idx": 250000,
+      "french": "Superstar!!",
+      "moore": "Superstar!! yaa",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5574957728385925,
+      "quality_score": 0.6368831168831168
+    },
+    {
+      "row_idx": 250001,
+      "french": "Il y a un départ tous les soirs.",
+      "moore": "Yʋng fãa, b yitame.",
+      "source_domain": "fr.wikivoyage.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5757924318313599,
+      "quality_score": 0.9407467532467533
+    },
+    {
+      "row_idx": 250002,
+      "french": "Fontaine de Saint-Martin",
+      "moore": "St. Martin bulgã",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6192915141582489,
+      "quality_score": 0.7434523809523809
+    },
+    {
+      "row_idx": 250003,
+      "french": "Claude Brousson met sa plume au service de la défense de ses coreligionnaires.",
+      "moore": "A Claude Brousson wilga a tẽed-n-taasã b sẽn tõe n maan to-to n kogl b mens ne b tẽebã.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6153953671455383,
+      "quality_score": 0.8774350649350648
+    },
+    {
+      "row_idx": 250004,
+      "french": "Les règles de sécurité sont très strictes.",
+      "moore": "B sẽn get bãanã yell to-to wã yaa kãn-kãe.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5737842619419098,
+      "quality_score": 0.8988636363636363
+    },
+    {
+      "row_idx": 250005,
+      "french": "S'ensuit une scène d'explications.",
+      "moore": "Rẽ poore, b wilga b sẽn na n maan to-to.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.601163923740387,
+      "quality_score": 0.8527597402597402
+    },
+    {
+      "row_idx": 250006,
+      "french": "Leur proximité indique que le chat pourrait avoir été apprivoisé ou domestiqué.",
+      "moore": "B sẽn be zĩig ningã wilgdame tɩ b ra tõe n dɩka bõn-kãensã n maneg bɩ n maneg-ba.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.4826861619949341,
+      "quality_score": 0.8117489177489177
+    },
+    {
+      "row_idx": 250007,
+      "french": "Le Concombre masqué (1965)",
+      "moore": "B sẽn boond-a t'a \"Kakẽengã\" (The Masked Cucumber, 1965)",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.49224501848220825,
+      "quality_score": 0.8659978354978355
+    },
+    {
+      "row_idx": 250008,
+      "french": "Favre et J.",
+      "moore": "A Favre ne a J.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.868445634841919,
+      "quality_score": 0.8495129870129869
+    },
+    {
+      "row_idx": 250009,
+      "french": "On trouve sur la commune une zone industrielle, ainsi que beaucoup de petites structures artisanales ou commerciales.",
+      "moore": "Komine wã pʋgẽ, yaa tʋʋm-noor la teed-rãmb la teed-rãmb n be be.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.4298495650291443,
+      "quality_score": 0.7724327731092436
+    },
+    {
+      "row_idx": 1500000,
+      "french": "Mas des Sources",
+      "moore": "Sebr ning sẽn yit zĩig ning la d tõe n yã-a",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.4782719016075134,
+      "quality_score": 0.8116341991341991
+    },
+    {
+      "row_idx": 1500001,
+      "french": "Wine gum (en)",
+      "moore": "Wine gum (bɩ)",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5178525447845459,
+      "quality_score": 0.8099372294372295
+    },
+    {
+      "row_idx": 1500002,
+      "french": "En 1978, avec les frères Bitard, il dégage un passage au pied du puits d'entrée de l'igue de Barrière à Miers.",
+      "moore": "Yʋʋmd 1978, yẽ ne saam-biis nins sẽn boond tɩ Bitard-rãmbã maana so-toak sẽn be Barrière mogrã sẽn be Miers wã tẽngre.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.598558783531189,
+      "quality_score": 0.8397532467532467
+    },
+    {
+      "row_idx": 1500003,
+      "french": "Norra länken permettra d'alléger une partie de la congestion dans le centre de Stockholm, mais pas sur l'Essingeleden.",
+      "moore": "Norra länken wã na n kɩtame tɩ bãensã sẽn be Stockholm tẽngã pʋgẽ wã boog bilfu, la pa a Essingeledenã ye.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5618316233158112,
+      "quality_score": 0.8322142857142857
+    },
+    {
+      "row_idx": 1500004,
+      "french": "Il est de plus nécessaire d’opérer une distinction entre fonctionnaires de carrière, qui doivent administrer de façon non partisane et fonctionnaires politiques.",
+      "moore": "Sẽn paase, b segd n welga b sẽn boond tɩ karẽ-rãmbã, sẽn segd n tʋm b tʋʋmdã ne pʋ-peelem, la b sẽn boond tɩ politikã tʋm-tʋmdbã.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6008313894271851,
+      "quality_score": 0.744366587957497
+    },
+    {
+      "row_idx": 1500005,
+      "french": "Maximilien-Emmanuel est membre de la lignée ducale de la maison de Bavière.",
+      "moore": "A Maximilien-Emmanuel ra yaa Bavière roog naaba.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6334475576877594,
+      "quality_score": 0.8753246753246753
+    },
+    {
+      "row_idx": 1500006,
+      "french": "Le cirque se trouvait boulevard de l'Yser, à proximité de la place du Boulingrin, à l'emplacement du terminus du métro de Rouen.",
+      "moore": "B ra boond-a lame tɩ cirque, t'a ra bee Boulevard de l'Yser, sẽn pẽ Boulingrin zĩigẽ, zĩig ning sẽn be Rouen metro wã sɩnga.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5930271446704865,
+      "quality_score": 0.8194905548996457
+    },
+    {
+      "row_idx": 1500007,
+      "french": "La charge explosive de 250 kg de HBX a été préférée à l'HBXN pour sa plus grande rapidité d'explosion.",
+      "moore": "HBX sẽn tar pãng sẽn ta kilo 250 wã yɩɩ sõma n yɩɩd HBXN, bala a yõoga zĩig tao-tao.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5259135067462921,
+      "quality_score": 0.8722041847041847
+    },
+    {
+      "row_idx": 1500008,
+      "french": "Florian Vetsch (PSS) et Willy Herrmann (PRD) sont élus au Conseil d’Etat lors du 1er tour de scrutin.",
+      "moore": "A Florian Vetsch (PSS) la a Willy Herrmann (PRD) paama b na-kẽndr pipi raabẽ.",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.6552743315696716,
+      "quality_score": 0.8107294372294371
+    },
+    {
+      "row_idx": 1500009,
+      "french": "1890 : Beethoven à la cravate, buste en bronze.",
+      "moore": "1890: Beethoven ne a kraabã, a sẽn maan ne zũudã",
+      "source_domain": "fr.wikipedia.org",
+      "translator": "glosbe",
+      "translation_confidence": 0.5620683133602142,
+      "quality_score": 0.8766038961038961
+    }
+  ]
+}
