@@ -23,7 +23,7 @@ import torch
 import torch.nn as nn
 from torch.nn.functional import cross_entropy
 
-from common import ROOT, read_tsv
+from common import ROOT, accelerator, read_tsv
 
 PAD, UNK, BOS, EOS = 3, 0, 1, 2
 VOCAB_SIZE = 1500
@@ -136,8 +136,8 @@ def set_lr(opt, step: int) -> float:
 @torch.no_grad()
 def greedy_decode(model: TinyMT, src: torch.Tensor, max_len: int = DECODE_LEN) -> torch.Tensor:
     model.eval()
-    alive = torch.ones(src.size(0), dtype=torch.bool)
-    ys = torch.full((src.size(0), 1), BOS, dtype=torch.long)
+    alive = torch.ones(src.size(0), dtype=torch.bool, device=src.device)
+    ys = torch.full((src.size(0), 1), BOS, dtype=torch.long, device=src.device)
     for _ in range(max_len):
         logits = model(src, ys)[:, -1]
         if ys.size(1) >= 2:
@@ -169,8 +169,9 @@ def generate_texts(model, sp, pairs: list[tuple[str, str]], batch_size: int = 32
     hyps = []
     for start in range(0, len(pairs), batch_size):
         chunk = pairs[start : start + batch_size]
+        device = next(model.parameters()).device
         src, _, _ = batch_of(sp, chunk)
-        pred = greedy_decode(model, src)
+        pred = greedy_decode(model, src.to(device))
         for row in pred.tolist():
             hyps.append(ids_to_text(sp, row))
     return hyps
@@ -249,9 +250,14 @@ def train(args: argparse.Namespace) -> None:
     dev_watch = [dev_pairs[i] for i in dev_index[:DEV_SAMPLE]]
     dev_refs = [pair[1] for pair in dev_watch]
 
-    model = TinyMT(sp.get_piece_size())
+    choice = accelerator()
+    device = torch.device(choice["torch_device"])
+    if device.type == "cuda":
+        torch.cuda.manual_seed(SEED)
+    model = TinyMT(sp.get_piece_size()).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=BASE_LR, betas=(0.9, 0.98), weight_decay=0.01)
     print(f"paramètres : {sum(p.numel() for p in model.parameters())}", flush=True)
+    print(f"Calcul : {choice['device']} ({choice['name']})", flush=True)
 
     best = -1.0
     patience = 0
@@ -270,7 +276,7 @@ def train(args: argparse.Namespace) -> None:
             chunk = [train_pairs[i] for i in order[start : start + BATCH]]
             step += 1
             lr = set_lr(opt, step)
-            src, tgt_in, tgt_out = batch_of(sp, chunk)
+            src, tgt_in, tgt_out = (tensor.to(device) for tensor in batch_of(sp, chunk))
             opt.zero_grad(set_to_none=True)
             logits = model(src, tgt_in)
             loss = cross_entropy(
@@ -304,7 +310,8 @@ def train(args: argparse.Namespace) -> None:
                 print("arrêt anticipé", flush=True)
                 break
 
-    model.load_state_dict(torch.load(best_path, map_location="cpu"))
+    model.load_state_dict(torch.load(best_path, map_location=device))
+    model.to(device)
     test_hyps = generate_texts(model, sp, test_pairs)
     (out / "test_hyp.txt").write_text("\n".join(test_hyps) + "\n", encoding="utf-8")
     meta = {
@@ -319,6 +326,8 @@ def train(args: argparse.Namespace) -> None:
         "epochs_run": history[-1]["epoch"] if history else 0,
         "best_dev_chrf_300": round(best, 2),
         "decodage": "glouton",
+        "device": choice["device"],
+        "device_name": choice["name"],
         "seed": SEED,
         "minutes": round((time.time() - started) / 60, 2),
         "parametres": sum(p.numel() for p in model.parameters()),

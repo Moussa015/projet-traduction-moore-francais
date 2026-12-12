@@ -10,6 +10,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def accelerator() -> dict:
+    """Carte NVIDIA s'il y en a une, sinon le processeur.
+
+    Le modèle NLLB du projet est quantifié en int8. Sur GPU, CTranslate2
+    le calcule en int8_float16. Sur CPU, il reste en int8.
+    """
+    try:
+        import torch
+    except ImportError:
+        return {"device": "cpu", "compute_type": "int8", "torch_device": "cpu", "name": "cpu"}
+    if torch.cuda.is_available():
+        return {
+            "device": "cuda",
+            "compute_type": "int8_float16",
+            "torch_device": "cuda",
+            "name": torch.cuda.get_device_name(0),
+        }
+    return {"device": "cpu", "compute_type": "int8", "torch_device": "cpu", "name": "cpu"}
+
 _WS = re.compile(r"\s+")
 _WORDS = re.compile(r"\S+")
 

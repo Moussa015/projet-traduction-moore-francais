@@ -11,7 +11,9 @@ Projet de master : un traducteur dans les deux sens, avec les corpus, la méthod
 | `docs/rapport.pdf` | Résultats, 30 erreurs, limites |
 | `data/processed/*.tsv` | Train nettoyé, dev, test, et le train avant filtre |
 | `src/prepare_data.py` | Vérifie les fichiers, retire les fuites du train, écrit les TSV |
-| `src/translate_nllb.py` | NLLB-200 distilled 600M, zéro-shot, int8 |
+| `src/translate_nllb.py` | NLLB-200 distilled 600M, zéro-shot, GPU si présent, sinon CPU int8 |
+| `docs/Soutenance_Moore_Francais.pptx` | Présentation, 13 pages |
+| `docs/explication_diapositives.pdf` | Explication détaillée de chaque page |
 | `src/train_tiny.py` | Petit Transformer entraîné de zéro |
 | `src/evaluate.py` | sacreBLEU, chrF et chrF++, avec la signature |
 | `src/analyze_errors.py` | Comptes automatiques et 30 phrases à classer |
@@ -36,7 +38,7 @@ python src/analyze_errors.py
 python demo/app.py
 ```
 
-`translate_nllb.py` utilise les poids déjà convertis dans `models/nllb-600M-int8`. S'ils n'y sont pas, le script convertit `models/nllb-600M-hf` (ou télécharge `facebook/nllb-200-distilled-600M`). La conversion int8 sert à tourner sur un CPU. Il n'y a pas de GPU NVIDIA sur la machine qui a produit ces scores (Intel i7-1065G7, 24 Go).
+`translate_nllb.py` utilise les poids déjà convertis dans `models/nllb-600M-int8`. S'ils n'y sont pas, le script convertit `models/nllb-600M-hf` (ou télécharge `facebook/nllb-200-distilled-600M`). Le code choisit la carte graphique NVIDIA s'il y en a une, sinon le processeur en int8. Les scores du rapport ont été produits sur un portable sans GPU (Intel i7-1065G7, 24 Go).
 
 Le test n'est pas utilisé pour choisir le modèle. L'arrêt du petit Transformer regarde 120 phrases de dev.
 

@@ -21,7 +21,7 @@ from pathlib import Path
 import ctranslate2
 from transformers import AutoTokenizer
 
-from common import ROOT, read_tsv
+from common import ROOT, accelerator, read_tsv
 
 MODEL_ID = "facebook/nllb-200-distilled-600M"
 LOCAL_HF = ROOT / "models" / "nllb-600M-hf"
@@ -62,17 +62,32 @@ def ensure_model() -> None:
     )
 
 
+def open_translator(choice: dict) -> ctranslate2.Translator:
+    kwargs = {
+        "device": choice["device"],
+        "compute_type": choice["compute_type"],
+    }
+    if choice["device"] == "cpu":
+        kwargs["inter_threads"] = 1
+        kwargs["intra_threads"] = 8
+    return ctranslate2.Translator(str(MODEL_DIR), **kwargs)
+
+
 def load_translator():
     ensure_model()
     tokenizer_dir = LOCAL_HF if (LOCAL_HF / "tokenizer.json").exists() else MODEL_ID
     tokenizer = AutoTokenizer.from_pretrained(str(tokenizer_dir))
-    translator = ctranslate2.Translator(
-        str(MODEL_DIR),
-        device="cpu",
-        compute_type="int8",
-        inter_threads=1,
-        intra_threads=8,
-    )
+    choice = accelerator()
+    try:
+        translator = open_translator(choice)
+    except Exception as exc:
+        if choice["device"] != "cuda":
+            raise
+        print(f"Carte graphique inutilisable ({exc}). Repli sur le processeur.", flush=True)
+        choice = {"device": "cpu", "compute_type": "int8", "torch_device": "cpu", "name": "cpu"}
+        translator = open_translator(choice)
+    load_translator.choice = choice
+    print(f"Calcul : {choice['device']} ({choice['name']}), {choice['compute_type']}", flush=True)
     return tokenizer, translator
 
 
@@ -174,7 +189,9 @@ def main() -> None:
             "beam_4_seconds": 46.8,
             "decision": "faisceau 1 sur le test, le gain de 1,3 chrF++ ne vaut pas 3,2 fois le temps sur ce CPU",
         },
-        "device": "cpu",
+        "device": load_translator.choice["device"],
+        "device_name": load_translator.choice["name"],
+        "compute_type": load_translator.choice["compute_type"],
         "lang": LANG,
         "versions": versions,
     }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explication des diapositives — mooré ↔ français</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { margin: 0; color: #1c2430; font-family: "Segoe UI", Calibri, sans-serif; font-size: 11pt; line-height: 1.4; }
+  h1 { font-size: 18pt; color: #14315c; margin: 0 0 6px; }
+  h2 { font-size: 13.5pt; color: #14315c; margin: 16px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 7px; }
+  .meta { color: #526072; font-size: 10pt; }
+</style>
+</head>
+<body>
+<h1>Explication de chaque page</h1>
+<p class="meta">Soutenance, fichier Soutenance_Moore_Francais.pptx. Les scores cités sont ceux mesurés sur le processeur (Intel i7-1065G7). Le code, le notebook et la démo utilisent une carte NVIDIA s’il y en a une. Cela ne réentraîne pas NLLB.</p>
+
+<h2>1. Page de titre</h2>
+<p>Le bandeau doré et le fond bleu annoncent un exposé de master en traitement automatique des langues. Le titre reprend le sujet : concevoir un traducteur mooré ↔ français. La flèche dans les deux sens veut dire que le système traduit du français vers le mooré et du mooré vers le français. « Langue peu dotée » veut dire qu’il existe très peu de textes numériques en mooré, donc on ne peut pas entraîner un gros modèle comme on le ferait pour l’anglais. « Projet individuel » rappelle que le travail est personnel.</p>
+<p>À l’oral : le sujet demandait les deux sens, et le mooré a trop peu de données pour qu’on parte de zéro.</p>
+
+<h2>2. Ce qui était demandé</h2>
+<p><strong>01 Le traducteur.</strong> Produire des phrases mooré à partir du français, et l’inverse. Chaque choix, corpus, modèle ou mesure, doit être justifié par une source ou par une mesure.</p>
+<p><strong>02 Les corpus.</strong> Un corpus est un ensemble de phrases déjà traduites, une phrase française en face de sa phrase mooré. Le sujet demandait d’en chercher plusieurs. MAFAND-MT est celui donné au départ. Il fallait aussi regarder ailleurs, puis dire pourquoi on garde ou on écarte.</p>
+<p><strong>03 La méthode d’abord.</strong> Avant de coder, une note de deux pages. Ensuite un notebook qu’un autre peut relancer.</p>
+<p><strong>04 L’évaluation.</strong> BLEU et chrF sont deux notes automatiques, expliquées à la page 8. Il fallait au moins deux systèmes. Vingt phrases relues par un humain. Trente erreurs rangées par type.</p>
+<p><strong>05 Le test est sacré.</strong> Le test est l’examen final. On ne s’en sert pas pour choisir le modèle. Une fuite, c’est une phrase d’examen déjà présente dans les phrases d’apprentissage.</p>
+<p><strong>06 La démo.</strong> Une petite page web. L’avertissement reste visible : la traduction est expérimentale et doit être vérifiée par un locuteur.</p>
+
+<h2>3. Ce qui a été fait</h2>
+<p><strong>Chercher.</strong> Quatre corpus ont été ouverts. Un seul a servi à apprendre.</p>
+<p><strong>Nettoyer.</strong> Le découpage officiel est gardé. On n’a pas remélangé les phrases, sinon les scores ne seraient plus comparables à ceux de l’article. On a seulement enlevé du train les phrases qui fuyaient vers l’examen.</p>
+<p><strong>Traduire.</strong> Deux systèmes ont tourné. NLLB, grand modèle de Meta, sans nouvel entraînement. Et un petit réseau entraîné uniquement sur nos phrases.</p>
+<p><strong>Mesurer.</strong> Les deux sens, sur le test officiel, puis 30 erreurs et 20 relectures.</p>
+<p>La phrase du bas est le principe du barème. Un 2,37 BLEU expliqué est mieux noté qu’un score élevé obtenu parce que le test était déjà dans l’apprentissage, ou laissé sans analyse.</p>
+
+<h2>4. Quatre corpus, une seule décision</h2>
+<p>La couleur à gauche résume la décision : vert pour ce qu’on apprend, bleu pour l’examen seul, rouge pour ce qu’on refuse.</p>
+<p><strong>MAFAND-MT, retenu.</strong> Actualités burkinabè, traduites par des locuteurs. 2&nbsp;493 phrases pour apprendre, 1&nbsp;492 pour surveiller, 1&nbsp;574 pour l’examen. Licence CC BY-NC 4.0 : usage scolaire, pas commercial. Les articles français gardent la licence de leur site.</p>
+<p><strong>FLORES-200, examen seulement.</strong> Phrases de type encyclopédie, d’abord écrites en anglais. 997 + 1&nbsp;012. CC BY-SA 4.0. Il sert à voir si le modèle sort de la presse burkinabè. Aucune phrase du test MAFAND n’y est recopiée.</p>
+<p><strong>NLLB miné, écarté.</strong> Environ 2,2 millions de paires anglais–mooré, alignées automatiquement. Ce n’est pas du français, et c’est bruité. Surtout, 830 des 1&nbsp;574 phrases mooré du test y apparaissent déjà.</p>
+<p><strong>Glosbe, écarté.</strong> Environ 3 millions de paires. Le mooré a été produit par un autre traducteur automatique. La licence est incertaine.</p>
+
+<h2>5. Le train a été nettoyé, le test non</h2>
+<p><strong>2&nbsp;493</strong> est le nombre de paires du fichier d’origine. Il colle au sujet, ainsi que les moyennes : 25,7 mots en français et 24,9 en mooré.</p>
+<p><strong>15 + 6.</strong> Après avoir uniformisé majuscules, apostrophes et espaces, 15 phrases françaises du dev et 6 du test étaient déjà dans le train. Le sujet en annonçait 15 et 5. Le côté mooré de ces lignes n’est pas le même : c’est la même dépêche, traduite une deuxième fois. On les retire du train seulement. Le dev et le test restent entiers.</p>
+<p><strong>2&nbsp;471.</strong> 2&nbsp;493 moins 21 lignes de fuite et 1 doublon exact (« Elle n’est pas seule ! »). 15 + 6 + 1 = 22 lignes enlevées.</p>
+<p>Laisser ces lignes aurait fait mémoriser la phrase française de l’examen. Les accents ont aussi été unifiés (Unicode NFC). Dans le train, beaucoup de lettres mooré étaient stockées en deux caractères, lettre plus accent. Dans le test, elles étaient déjà un seul caractère. 2&nbsp;250 lignes du train changeaient de forme, le test presque pas. Sans ça, le score aurait puni une différence d’écriture.</p>
+
+<h2>6. Deux systèmes, vraiment exécutés</h2>
+<p><strong>NLLB-200, 600 millions.</strong> Modèle de Meta qui a déjà vu du mooré, code mos_Latn, et le français, fra_Latn. On ne l’a pas réentraîné : on lui a donné des phrases à traduire. C’est le zéro-shot.</p>
+<p>Les poids sont en int8, un format compact, via CTranslate2. Le code choisit la machine au lancement. S’il y a une carte NVIDIA, le calcul se fait dessus, en int8_float16. Sinon, il reste sur le processeur, en int8. Le notebook et la démo suivent la même règle. Les scores du rapport, eux, ont été mesurés sur le processeur de l’i7, parce que ce portable n’a pas de carte NVIDIA. Les relancer sur une carte peut les bouger de quelques dixièmes. Traduire plus vite sur une carte n’est pas un affinage : les 600 millions de nombres ne sont pas réappris.</p>
+<p>Le faisceau est la façon de choisir les mots. Faisceau 1 : à chaque mot, on prend le plus probable. Faisceau 4 : on garde quatre chemins. Sur 20 phrases du dev, le faisceau 4 gagne 1,3 chrF++ (21,14 contre 19,82) mais met 46,8 secondes au lieu de 14,5. Tout le test a été fait en faisceau 1. Ce choix a été fait sur le dev.</p>
+<p><strong>Petit réseau, parti de zéro.</strong> 866&nbsp;000 paramètres, entraînés seulement sur les 2&nbsp;471 paires. Il vérifie la phrase du cours : avec si peu de données, partir de zéro est faible. Il va aussi sur la carte graphique si elle existe. La copie est un troisième chiffre : on rend la phrase source telle quelle. Un vrai traducteur doit la battre.</p>
+
+<h2>7. Les scores, sur le test officiel</h2>
+<p>Toutes les lignes portent sur les 1&nbsp;574 phrases du test MAFAND, sacreBLEU 2.6.0, processeur. Le chrF est le chiffre à citer.</p>
+<p>NLLB, français vers mooré : BLEU 2,37, chrF 22,86. Mooré vers français : BLEU 4,67, chrF 23,88. La copie : 1,65 BLEU des deux côtés, chrF 15,35 vers le mooré et 12,16 vers le français. Le réseau de zéro : 0,01 BLEU, chrF autour de 6.</p>
+<p>NLLB bat la copie. Le réseau de zéro est sous la copie. Vers le français, le BLEU est plus haut parce que le français est une langue que NLLB connaît très bien.</p>
+<p>Détail français vers mooré : les groupes d’un mot se recouvrent à 21,4&nbsp;%, de deux mots à 4,1&nbsp;%, de trois à 1,0&nbsp;%, de quatre à 0,4&nbsp;%. Les phrases produites sont trop longues, 1,34 fois la référence. Vers le français, elles sont un peu trop courtes, et une pénalité de brièveté de 0,907 ramène le BLEU.</p>
+
+<h2>8. Comment lire ces chiffres</h2>
+<p><strong>BLEU</strong> demande si les mêmes suites de mots sont dans la traduction humaine. Si le modèle dit la même chose avec d’autres mots, BLEU tombe. En mooré, c’est fréquent. D’où un 2,37 qui a l’air minuscule alors que des mots justes sont là.</p>
+<p><strong>chrF</strong> demande si les lettres se recouvrent, même si les mots sont découpés autrement. C’est plus adapté aux tons et aux variantes d’écriture. 22,86 est un recouvrement réel, pas une traduction parfaite.</p>
+<p>L’article d’Adelani et de ses coauteurs, 2022, a créé MAFAND. Leur meilleur modèle, M2M-100, ne contenait pas le mooré. Après affinage, 1,0 BLEU vers le mooré et 2,8 vers le français, chrF autour de 17. NLLB, qui connaît déjà la langue, est au-dessus, sans réentraînement. Leur version de sacreBLEU n’est pas la 2.6.0, et leur train comptait 2&nbsp;287 phrases, le nôtre 2&nbsp;493. L’écart est assez grand pour que la conclusion tienne : connaître la langue dès le départ compte plus que réentraîner un modèle qui ne l’a jamais vue.</p>
+
+<h2>9. Partir de zéro ne suffit pas</h2>
+<p>Le petit réseau a été arrêté quand le score sur le dev a cessé de monter, vers l’époque 10. Sur le test, presque toutes les sorties vers le mooré sont la même phrase : « A Ba sẽn na n na n na… ». « Na » est un mot très fréquent. Vers le français, il répète « des des des ». BLEU 0,01. La copie, qui ne traduit rien, fait mieux.</p>
+<p>L’expérience bonus réentraîne le même petit modèle, même graine, avec les 22 lignes de fuite remises. chrF 5,49 au lieu de 5,78. La différence est plus petite que le bruit d’un modèle qui répète un mot. On retire ces lignes quand même, parce que ce sont des phrases de l’examen.</p>
+<p>La phrase à dire : 2&nbsp;471 phrases ne suffisent pas à apprendre le mooré à partir de rien. D’où le choix de NLLB. Une carte graphique accélère ce petit réseau, elle ne lui donne pas les textes qui lui manquent.</p>
+
+<h2>10. Trente erreurs, une catégorie chacune</h2>
+<p>Trente sorties de NLLB, une catégorie principale chacune. Le total fait 30.</p>
+<p><strong>Nombres et dates, 6.</strong> Un plan de 2019 devient « des milliers d’années ». Le 16 juin 2021 devient « 16&nbsp;000 ans ».</p>
+<p><strong>Hallucinations, 6.</strong> Le modèle ajoute une scène absente : religion, conseil médical, ou un stéréotype. Les 132 morts de Solhan deviennent « la révolte de Satan » et « 12 disciples ».</p>
+<p><strong>Faux sens, 5.</strong> La phrase française est correcte et raconte autre chose. L’hôtellerie devient « des gens qui mangent et qui pleurent ».</p>
+<p><strong>Boucles, 4.</strong> « Bonjour » devient « mi mi mi ». Un score de 2-1 devient « bat bat bat ».</p>
+<p><strong>Omissions, 4.</strong> L’idée générale reste, le détail part. Une liste d’acteurs devient « beaucoup de monde ».</p>
+<p><strong>Noms et lieux, 3.</strong> Andrew Young reste, le pays devient la Chine.</p>
+<p><strong>Corpus cassé, 2.</strong> La ligne du fichier est déjà vide ou absurde. Ce n’est pas la faute du modèle.</p>
+
+<h2>11. Vingt phrases relues en français</h2>
+<p>Vingt phrases mooré vers français, tirage fixe, longueur moyenne. Le lecteur parle français, pas le mooré. Le sens est noté de 1 à 5 en comparant à la traduction humaine. La fluidité est notée sur le français seul.</p>
+<p>Moyennes : sens 1,9 sur 5, fluidité 3,4 sur 5. Cinq phrases seulement atteignent 3 ou plus en sens. Le danger : une phrase fausse mais bien écrite peut être crue.</p>
+<p>Exemple à lire. La source parle d’un projet pour faire participer les femmes dans les communes. La sortie dit : « Il faut que les femmes soient soumises à leurs maris. » Rien dans la source ne dit cela. Cette relecture n’est pas celle d’un locuteur du mooré. On ne l’a pas inventée.</p>
+
+<h2>12. Limites, à annoncer</h2>
+<p><strong>Presse seulement.</strong> L’apprentissage utile vient d’actualités. Sur un dialogue, la santé ou l’agriculture, le modèle se trompe.</p>
+<p><strong>Pas de locuteur mossi.</strong> Personne qui parle mooré n’a noté le sens des phrases produites en mooré. Le chrF ne dit pas si un locuteur comprendrait.</p>
+<p><strong>Hallucinations.</strong> Solhan, 132 morts, devient une scène religieuse. Les sigles locaux, UEMOA, COP, forces spéciales, sont mal rendus.</p>
+<p><strong>Avertissement.</strong> La démo affiche : « traduction automatique expérimentale, à vérifier par un locuteur ».</p>
+
+<h2>13. Les trois phrases de la fin</h2>
+<p><strong>Un seul corpus pour apprendre.</strong> MAFAND, presse traduite par des humains. Les autres sont écartés, surtout parce qu’ils contiennent le test ou parce que ce n’est pas une traduction humaine.</p>
+<p><strong>NLLB, sans le réentraîner.</strong> 2,37 BLEU vers le mooré, 4,67 vers le français, mesurés sur processeur. Au-dessus de la copie, et au-dessus d’un modèle qui ne connaissait pas la langue. Le code peut utiliser une carte graphique pour aller plus vite. Il n’a pas réappris les 2&nbsp;471 phrases.</p>
+<p><strong>Le français fluide ne suffit pas.</strong> Sens 1,9 sur 5. Le système est un brouillon de presse, avec l’avertissement, pas un outil pour décider.</p>
+<p>Le lien en bas est le dépôt github.com/Moussa015/projet-traduction-moore-francais. Il est privé. Les poids du modèle, environ 3 Go, n’y sont pas. Le script les retélécharge.</p>
+</body>
+</html>
